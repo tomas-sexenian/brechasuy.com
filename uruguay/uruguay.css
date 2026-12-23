@@ -49,7 +49,15 @@ button {
   white-space: nowrap;
   grid-area: auto;
 }
-.risk.level3 {
+.barras .nivel3 progress {
+  --barra: #4f9160;
+}
+.pending {
+  color: #735300;
+  font-size: 0.9em;
+  font-weight: 500;
+}
+.risk.level4 {
   --c: #89909b;
 }
 footer nav {
@@ -247,6 +255,7 @@ select {
   border: 1px solid #ccc;
   border-radius: 6px;
   padding: 7px;
+  min-height: 40px;
 }
 .primary,
 .more {
@@ -428,8 +437,15 @@ dialog {
   border-radius: 15px;
   width: min(580px, 100% - 28px);
   max-height: 90dvh;
-  padding: 44px;
+  padding: 0;
+  overflow: hidden;
   box-shadow: 0 16px 60px #12233724;
+}
+#detail {
+  padding: 44px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 dialog::backdrop {
   background: #15223565;
@@ -441,6 +457,10 @@ dialog::backdrop {
   width: 36px;
   height: 36px;
   font: 28px Arial;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 0 1px var(--line);
+  z-index: 1;
 }
 dialog h2 {
   margin: 6px 0 20px;
@@ -589,8 +609,8 @@ input[type='checkbox'] {
   footer nav {
     gap: 12px 18px;
   }
-  dialog {
-    padding: 32px 23px;
+  #detail {
+    padding: 44px 23px 28px;
   }
 }
 @media (max-width: 365px) {
@@ -603,4 +623,37 @@ input[type='checkbox'] {
   #tabs button {
     font-size: 14px;
   }
+}
+
+@media (max-width: 760px) {
+  #filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  #filters label:nth-child(n + 3) {
+    grid-column: 1 / -1;
+  }
+  #filters label {
+    min-width: 0;
+  }
+  #filters select {
+    width: 100%;
+    font-size: 16px;
+  }
+  #filters button {
+    min-height: 44px;
+  }
+  .headings button {
+    min-height: 44px;
+  }
+}
+#monthly.semestre {
+  grid-template-columns: repeat(6, 1fr);
+}
+#monthly + .note {
+  margin-top: 12px;
+}
+#periodo {
+  margin: 0 0 24px 8px;
 }

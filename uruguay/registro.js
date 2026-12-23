@@ -22,6 +22,8 @@ function organization(c, group = false) {
 function risk(c) {
   return `<span class="risk level${rank(c)}">${c.riesgo}</span>`
 }
+const status = (c) => (c.pendiente ? '<span class="pending">Exposición sin confirmar</span> · ' : '')
+const decision = (c) => [c.sancion, c.medida].filter(Boolean).join('. ')
 const meta = (c) => `<div class="meta">${risk(c)}${date(c)}</div>`
 let grouped = false,
   expanded = false,
@@ -40,12 +42,15 @@ function render() {
   const term = query.value.trim()
   const selected = [$('#year').value, $('#risk').value, $('#sector').value]
   const repeated = $('#repeat').checked
+  const confirmed = $('#confirmed').checked
   const results = buscar(term).filter(
     (c) =>
+      (!confirmed || !c.pendiente) &&
       (!selected[0] || year(c) === selected[0]) &&
       (!selected[1] || c.riesgo === selected[1]) &&
       (!selected[2] || c.sector === selected[2]) &&
-      (!repeated || (c.entidad && historyOf(c.entidad).length > 1)),
+      (!repeated ||
+        (c.entidad && historyOf(c.entidad).filter((item) => !confirmed || !item.pendiente).length > 1)),
   )
   const names = unique(results.map((c) => c.entidad).filter(Boolean))
   $('#cases span').textContent = results.length
@@ -62,21 +67,28 @@ function render() {
   const rows = grouped
     ? names.map((name) => {
         const matches = results.filter((c) => c.entidad === name)
+        const pending = matches.filter((c) => c.pendiente).length
         const latest = matches[0]
         const highest = matches.sort(byRisk)[0]
         return {
           ...latest,
           riesgo: highest.riesgo,
-          datos: latest.sector + ' · ' + matches.length + (matches.length === 1 ? ' caso' : ' casos'),
+          datos:
+            latest.sector +
+            ' · ' +
+            matches.length +
+            (matches.length === 1 ? ' caso' : ' casos') +
+            (pending ? ' · ' + pending + ' sin confirmar' : ''),
         }
       })
     : results
   rows.sort((a, b) => {
     if (sort === 'date') return direction * byDate(a, b)
-    if ([rank(a), rank(b)].includes(3)) return byRisk(a, b)
+    if ([a, b].some((c) => c.riesgo === 'Sin evaluar')) return byRisk(a, b)
     return direction * (rank(a) - rank(b)) || byDate(a, b)
   })
   const tags = selected.filter(Boolean)
+  if (confirmed) tags.push('Sin casos pendientes')
   if (repeated) tags.push('Más de una brecha')
   if (term) tags.push('Búsqueda activa')
   $('#applied').hidden = !tags.length
@@ -87,7 +99,7 @@ function render() {
       .slice(0, showAll ? rows.length : 10)
       .map(
         (c) =>
-          `<a class="row grid" href="${grouped ? orgLink(c.entidad) : caseLink(c)}">${date(c)}${organization(c, grouped)}<span class="data">${c.datos}</span>${risk(c)}</a>`,
+          `<a class="row grid" href="${grouped ? orgLink(c.entidad) : caseLink(c)}">${date(c)}${organization(c, grouped)}<span class="data">${grouped ? '' : status(c)}${c.datos}</span>${risk(c)}</a>`,
       )
       .join('') ||
     '<p class="empty">No hay coincidencias. Probá con otro nombre o cambiá los filtros.</p>'
@@ -219,14 +231,14 @@ function savedList() {
     ${
       casos
         .filter((c) => saved.has(c.entidad))
-        .map((c) => entry(caseLink(c), c.nombre + ' · ' + c.datos))
+        .map((c) => entry(caseLink(c), `<span>${c.nombre} · ${status(c)}${c.datos}</span>`))
         .join('') || '<p>Todavía no marcaste ninguna organización.</p>'
     }
     <h3>Organizaciones</h3>${entities.map((name) => `<label class="choice"><input type="checkbox" data-save="${name}" ${saved.has(name) ? 'checked' : ''}>${organization(historyOf(name)[0], true)}</label>`).join('')}`
 }
 function detail(c) {
   return `${organization(c)}<h2 id="title">${c.datos}</h2>${meta(c)}
-    <p>${c.texto}</p>${c.sancion || c.medida ? '<p><b>Resolución de la URCDP</b><br>' + (c.sancion || c.medida) + '.</p>' : ''}
+    <p>${status(c)}${c.texto}</p>${decision(c) ? '<p><b>Resolución de la URCDP</b><br>' + decision(c) + '.</p>' : ''}
     <h3>Fuentes</h3>${c.fuentes.map(([name, url]) => external(name, url)).join('')}
     <h3>Qué podés hacer</h3>${c.guias.map(guideLink).join('')}
     ${warning()}<div class="actions">${c.entidad ? saveLink(c.entidad) + `<a href="${orgLink(c.entidad)}">Historial de ${c.entidad}</a>` : ''}
@@ -238,13 +250,15 @@ function page(title, body) {
 function route(hash) {
   const c = casos.find((item) => caseLink(item) === hash)
   if (c) return detail(c)
-  const name = entities.find((n) => orgLink(n) === hash)
+  const name = casos.find((item) => '#entidad-' + item.id === hash)?.entidad
   if (name)
     return page(
       name,
       `<p>${historyOf(name)[0].sector} · Historial completo</p>${warning()}${saveLink(name)}
     ${historyOf(name)
-      .map((item) => entry(caseLink(item), `<span>${date(item)}<br>${item.datos}</span>${risk(item)}`))
+      .map((item) =>
+        entry(caseLink(item), `<span>${date(item)}<br>${status(item)}${item.datos}</span>${risk(item)}`),
+      )
       .join('')}`,
     )
   const id = Object.keys(guides).find((k) => hash === '#guia-' + k)
@@ -296,10 +310,11 @@ function route(hash) {
         'Criterios y privacidad',
         `
       <p>Incluimos incidentes que afectan o podrían afectar a personas en Uruguay. Trabajamos con comunicados, resoluciones y notas de prensa. Revisamos los casos a mano y aclaramos qué falta confirmar.</p>
-      <p>La fecha es la de la fuente citada. Contamos cada caso una vez. Si no hay una entidad identificada, el caso queda fuera de la lista de organizaciones. En esa lista mostramos la fecha más reciente y el mayor riesgo entre los resultados.</p>
+      <p>Marcamos "Exposición sin confirmar" cuando hay un aviso o un incidente, pero las fuentes no permiten asegurar que alguien haya visto o copiado datos personales. Podés ocultar esos casos con los filtros.</p>
+      <p>La fecha es la de la primera fuente de la ficha. Puede ser posterior al hecho. Contamos cada caso una vez. Si no hay una entidad identificada, el caso queda fuera de la lista de organizaciones. En esa lista mostramos la fecha más reciente y el mayor riesgo entre los resultados.</p>
       <h3>Riesgo para las personas</h3>
       <p>Es una estimación propia del posible daño si los datos se exponen. No indica la probabilidad de que haya ocurrido ni atribuye responsabilidad legal.</p>
-      <p><b>Muy alto.</b> Datos médicos o biométricos.<br><b>Alto.</b> Documentos de identidad, claves o datos financieros.<br><b>Medio.</b> Datos de contacto, fotos o perfiles.<br><b>Sin evaluar.</b> Falta información para estimarlo.</p>
+      <p><b>Muy alto.</b> Datos médicos o biométricos.<br><b>Alto.</b> Documentos de identidad, claves, datos financieros o expedientes de menores.<br><b>Medio.</b> Datos de contacto, fotos, fechas de nacimiento, datos laborales o perfiles educativos.<br><b>Bajo.</b> Solo direcciones de correo.<br><b>Sin evaluar.</b> Falta información para estimarlo.</p>
       <h3>Privacidad</h3><p>El buscador funciona en tu dispositivo. Solo guardamos las organizaciones que marcás en este navegador. Para quitarlas, desmarcalas en <a href="#mis-empresas">Mis empresas</a>. No usamos cookies ni analítica. Las fuentes externas tienen sus propias políticas.</p>`,
       )
     case '#sanciones':
@@ -307,16 +322,15 @@ function route(hash) {
         'Resoluciones de la URCDP',
         '<p>Estas son las decisiones que figuran en las fuentes de este registro. Abrí cada ficha para leer la resolución completa.</p>' +
           casos
-            .filter((c) => c.sancion || c.medida)
-            .map((c) =>
-              entry(caseLink(c), `<span>${date(c)} · ${c.nombre}<br>${c.sancion || c.medida}</span>`),
-            )
+            .filter((c) => decision(c))
+            .map((c) => entry(caseLink(c), `<span>${date(c)} · ${c.nombre}<br>${decision(c)}</span>`))
             .join(''),
       )
   }
 }
 const homeTitle = document.title
 let returnHash = ''
+let closing = false
 function navigate() {
   const body = route(location.hash)
   if (!body) {
@@ -328,10 +342,31 @@ function navigate() {
   $('#detail').innerHTML = body
   document.title = $('#title').textContent + ' · brechas.uy'
   if (!dialog.open) dialog.showModal()
-  dialog.scrollTop = 0
+  $('#detail').scrollTop = 0
   $('#close').focus({ preventScroll: true })
 }
+document.addEventListener('click', (event) => {
+  if (
+    event.defaultPrevented ||
+    event.button ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey
+  )
+    return
+  const anchor = event.target.closest('a[href^="#"]')
+  if (!anchor || !route(anchor.hash)) return
+  event.preventDefault()
+  history.pushState({ steps: (history.state?.steps || 0) + 1 }, '', anchor.hash)
+  navigate()
+})
 function closeDetail() {
+  if (history.state?.steps) {
+    closing = true
+    history.go(-history.state.steps)
+    return
+  }
   history.replaceState(null, '', location.href.split('#')[0] + returnHash)
   navigate()
 }
@@ -348,22 +383,42 @@ dialog.onclick = (e) => {
   }
   const name = e.target.dataset.save
   if (!name) return
-  const top = dialog.scrollTop
+  const top = $('#detail').scrollTop
   toggleSaved(name)
   $('#detail').innerHTML = route(location.hash)
   const control = [...dialog.querySelectorAll('[data-save]')].find((el) => el.dataset.save === name)
-  dialog.scrollTop = top
+  $('#detail').scrollTop = top
   control.focus()
 }
-window.addEventListener('hashchange', navigate)
+window.addEventListener('popstate', () => {
+  if (closing && route(location.hash))
+    history.replaceState(null, '', location.href.split('#')[0] + returnHash)
+  closing = false
+  navigate()
+})
 
-const monthly = [3190, 2321, 3116, 1024, 5779, 1584, 2431, 2760, 4692, 4089, 5382, 6400]
-$('#monthly').innerHTML = monthly
-  .map(
-    (count, i) =>
-      `<div>${count.toLocaleString('es-UY')}<i style="height:${count / 36}px"></i>${months[i]}</div>`,
-  )
-  .join('')
+const series = {
+  2025: [3190, 2321, 3116, 1024, 5779, 1584, 2431, 2760, 4692, 4089, 5382, 6400],
+  2026: [3640, 5070, 4514, 7586, 6979, 4610],
+}
+function renderPeriod() {
+  const period = $('#periodo').value
+  const monthly = series[period]
+  $('#monthly').classList.toggle('semestre', monthly.length === 6)
+  $('#monthly').innerHTML = monthly
+    .map(
+      (count, i) =>
+        `<div>${count.toLocaleString('es-UY')}<i style="height:${count / 44}px"></i>${months[i]}</div>`,
+    )
+    .join('')
+  $('#incidentTotal').textContent = monthly.reduce((a, b) => a + b, 0).toLocaleString('es-UY')
+  $('#periodName').textContent = period === '2026' ? 'Entre enero y junio de 2026' : 'En todo 2025'
+  $('#certSource').href =
+    'https://www.gub.uy/centro-nacional-respuesta-incidentes-seguridad-informatica/datos-y-estadisticas/estadisticas/estadisticas-incidentes-seguridad-informacion-' +
+    (period === '2026' ? 'primer-semestre' : '2025')
+}
+$('#periodo').onchange = renderPeriod
+renderPeriod()
 function download(format) {
   const columns = [
     'fecha',
@@ -372,22 +427,24 @@ function download(format) {
     'sector',
     'datos',
     'riesgo',
+    'pendiente',
     'texto',
     'sancion',
     'medida',
     'fuentes',
   ]
   const quote = (value) => '"' + String(value ?? '').replaceAll('"', '""') + '"'
+  const records = casos.map((c) => ({ ...c, pendiente: Boolean(c.pendiente) }))
   const csv = [
     columns.join(','),
-    ...casos.map((c) =>
+    ...records.map((c) =>
       columns
         .map((k) => quote(k === 'fuentes' ? c.fuentes.map((f) => f[1]).join(' | ') : c[k]))
         .join(','),
     ),
   ].join('\r\n')
   const csvFile = format === 'csv'
-  const blob = new Blob([csvFile ? '\ufeff' + csv : JSON.stringify(casos, null, 2)], {
+  const blob = new Blob([csvFile ? '\ufeff' + csv : JSON.stringify(records, null, 2)], {
     type: csvFile ? 'text/csv;charset=utf-8' : 'application/json',
   })
   const a = document.createElement('a')

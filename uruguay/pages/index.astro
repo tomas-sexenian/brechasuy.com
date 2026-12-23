@@ -54,7 +54,7 @@ const porRiesgo: [string, number][] = levels.map(n => [n, casos.filter(c => c.ri
     <a class="manifest" href="#manifiesto">Leer el manifiesto <Icon name="arrow" size={17} /></a>
   </section>
   <noscript>Activá JavaScript para buscar y consultar las fichas del registro.</noscript>
-  <Graves brechas={destacados} titulo="Casos de mayor riesgo en Uruguay" />
+  <Graves brechas={destacados} titulo="Casos recientes de riesgo alto o muy alto" />
   <section id="registro" aria-label="Registro">
     <div class="toolbar">
       <div id="tabs">
@@ -75,6 +75,7 @@ const porRiesgo: [string, number][] = levels.map(n => [n, casos.filter(c => c.ri
       <label>Riesgo<select id="risk"><option value="">Todos</option></select></label>
       <label>Sector<select id="sector"><option value="">Todos</option></select></label>
       <label><input type="checkbox" id="repeat"> Con más de una brecha</label>
+      <label><input type="checkbox" id="confirmed"> Ocultar exposiciones sin confirmar</label>
       <button type="button" id="clearFilters" class="textlink">Limpiar filtros</button>
       <button class="primary">Ver resultados</button>
     </form>
@@ -94,18 +95,19 @@ const porRiesgo: [string, number][] = levels.map(n => [n, casos.filter(c => c.ri
   </section>
   <section id="estadisticas" class="block" tabindex="-1">
     <h2>El registro en cifras</h2>
-    <p id="summary">{casos.length} casos documentados y {entities.length} organizaciones identificadas. Las cifras corresponden solo a esta selección.</p>
+    <p id="summary">El registro reúne {casos.length} casos y {entities.length} organizaciones. En {casos.filter(c => c.pendiente).length} casos la exposición de datos sigue sin confirmarse.</p>
     <div class="charts cifras">
       <div><h3>Casos por año de publicación</h3><Barras datos={porAnio} total={casos.length} /></div>
       <div><h3>Riesgo estimado para las personas</h3>
-        <Barras datos={porRiesgo} total={casos.length} clase={(_, i) => i === 3 ? 'neutro' : 'nivel' + i} />
+        <Barras datos={porRiesgo} total={casos.length} clase={(_, i) => i === 4 ? 'neutro' : 'nivel' + i} />
       </div>
     </div>
     <div class="actions"><a href="#sanciones">Ver resoluciones</a><button data-export="csv">Descargar CSV</button><button data-export="json">Descargar JSON</button></div>
     <h2>Incidentes informáticos en Uruguay</h2>
-    <p>En 2025, el CERTuy atendió <b>42.768 incidentes</b>. El total incluye intentos de intrusión y otros eventos que pueden no haber expuesto datos personales.</p>
+    <p aria-live="polite"><span id="periodName"></span>, el CERTuy atendió <b><span id="incidentTotal"></span> incidentes</b>. El total incluye intentos de intrusión y otros eventos que pueden no haber expuesto datos personales.</p>
+    <label>Período <select id="periodo"><option value="2026">Enero a junio de 2026</option><option value="2025">Todo 2025</option></select></label>
     <div id="monthly"></div>
-    <p class="note">Incidentes por mes según el <a href="https://www.gub.uy/centro-nacional-respuesta-incidentes-seguridad-informatica/datos-y-estadisticas/estadisticas/estadisticas-incidentes-seguridad-informacion-2025" target="_blank" rel="noopener">informe anual del CERTuy</a>.</p>
+    <p class="note">Incidentes por mes según el <a id="certSource" target="_blank" rel="noopener">informe del CERTuy</a>.</p>
   </section>
 </main>
 <footer><div class="wrap">
