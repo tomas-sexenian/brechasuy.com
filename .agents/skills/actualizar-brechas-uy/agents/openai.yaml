@@ -1,0 +1,6 @@
+interface:
+  display_name: "Actualizar brechas de Uruguay"
+  short_description: "Busca y verifica novedades para brechas.uy"
+  default_prompt: "Usá $actualizar-brechas-uy para revisar las fuentes, actualizar el registro local y comprobar los cambios."
+policy:
+  allow_implicit_invocation: false
