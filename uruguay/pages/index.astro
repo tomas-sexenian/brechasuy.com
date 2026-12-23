@@ -12,7 +12,7 @@ import { casos } from '../casos'
 import { caseLink, tipos, tipo, featured, levels, years, year } from '../datos'
 import '../uruguay.css'
 
-const revision = '2026-12-22'
+const revision = '2026-12-23'
 const destacados = featured.map(c => ({
   empresa: c.id,
   nombre: c.nombre,
@@ -35,7 +35,7 @@ const porRiesgo: [string, number][] = levels.map(n => [n, casos.filter(c => c.ri
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <title>Brechas de datos e incidentes de ciberseguridad en Uruguay · brechasuy.com</title>
-  <meta name="description" content="Consultá incidentes de ciberseguridad, exposiciones de datos y suplantaciones en Uruguay. Buscá por organización, revisá las fuentes y conocé qué hacer si te afecta.">
+  <meta name="description" content="Consultá brechas de datos e incidentes de seguridad en Uruguay. Buscá por organización, revisá las fuentes y conocé qué hacer si te afecta.">
   <link rel="canonical" href={Astro.site}>
   <link rel="icon" href="assets/huella.svg">
 </head>
@@ -99,7 +99,7 @@ const porRiesgo: [string, number][] = levels.map(n => [n, casos.filter(c => c.ri
   </section>
   <section id="estadisticas" class="block" tabindex="-1">
     <h2>El registro en cifras</h2>
-    <p id="summary">El registro reúne {casos.length} fichas. Hay {exposiciones.length - pendientes} exposiciones de datos documentadas y {pendientes} por confirmar, {casos.filter(c => tipo(c) === tipos[1]).length} incidentes informáticos sin exposición personal acreditada y {casos.filter(c => tipo(c) === tipos[2]).length} campañas de suplantación. Una misma publicación puede involucrar a varias organizaciones.</p>
+    <p id="summary">El registro reúne {casos.length} fichas. Hay {exposiciones.length - pendientes} exposiciones de datos documentadas, {pendientes} por confirmar y {casos.length - exposiciones.length} incidentes informáticos sin exposición de datos personales confirmada. Un mismo incidente puede afectar a varias organizaciones.</p>
     <div class="charts cifras">
       <div><h3>Casos por año de publicación</h3><Barras datos={porAnio} total={casos.length} /></div>
       <div><h3>Riesgo estimado para las personas</h3>

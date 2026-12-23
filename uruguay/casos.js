@@ -9,7 +9,7 @@ export const casos = [
     riesgo: 'Sin evaluar',
     guias: ['servicio'],
     texto:
-      'MiDinero confirmó que un ciberataque interrumpió el acceso a la aplicación, la web y las transferencias. La empresa informó que los saldos seguían intactos. El Banco Central comunicó que hubo interrupciones desde el 20 de diciembre. No se confirmó una filtración de datos personales.',
+      'MiDinero informó al Banco Central que sus sistemas estaban afectados desde el 20 de diciembre. El ciberataque interrumpió el acceso a la aplicación, la web y las transferencias. Según la empresa, los saldos quedaron intactos y siguieron funcionando los pagos con tarjeta, los retiros, las consultas y las recargas en cajeros. En la mañana del 23 de diciembre la aplicación seguía fuera de servicio. No se confirmó una filtración de datos personales.',
     fuentes: [
       [
         'El Observador',
@@ -19,9 +19,21 @@ export const casos = [
         'Montevideo Portal',
         'https://www.montevideo.com.uy/Noticias/Caida-de-MiDinero-BCU-emitio-comunicado-y-la-empresa-detallo-que-servicios-funcionan-uc986475',
       ],
+      [
+        'BCU · Primer comunicado',
+        'https://www.bcu.gub.uy/Comunicaciones/Paginas/Detalle-Noticia.aspx?noticia=580&title=Comunicado-del-Banco-Central-del-Uruguay',
+      ],
+      [
+        'BCU · Servicios disponibles',
+        'https://www.bcu.gub.uy/Comunicaciones/Paginas/Detalle-Noticia.aspx?noticia=581&title=Comunicado-del-Banco-Central-del-Uruguay',
+      ],
+      [
+        'RO Contenidos · 23 de diciembre',
+        'https://www.ro.com.uy/2026/12/23/midinero-confirmo-que-fue-victima-de-un-ciberataque-y-aseguro-que-los-saldos-de-las-cuentas-no-fueron-afectados/',
+      ],
     ],
     tipo: 'Incidente informático',
-    busqueda: 'caída transferencias',
+    busqueda: 'caída transferencias ciberataque BCU Redpagos',
   },
   {
     id: 'fvet',
@@ -64,25 +76,6 @@ export const casos = [
     icono: 'anep.ico',
     busqueda: 'Primaria Administración Nacional de Educación Pública',
     pendiente: true,
-  },
-  {
-    id: 'sorteos',
-    fecha: '2026-12-15',
-    nombre: 'Sorteos falsos de una financiera',
-    entidad: null,
-    sector: 'Servicios financieros',
-    datos: 'Datos usados para compras fraudulentas',
-    riesgo: 'Alto',
-    guias: ['fraude', 'banco'],
-    texto:
-      'El Ministerio del Interior informó que se obtuvieron datos de clientes mediante sorteos falsos en redes sociales y que se usaron para hacer compras. Hubo una condena. El comunicado no identifica a la empresa ni detalla qué datos se obtuvieron.',
-    fuentes: [
-      [
-        'Ministerio del Interior',
-        'https://www.gub.uy/ministerio-interior/comunicacion/noticias/investigacion-seccional-18a-culmina-condena-fraude-informatico',
-      ],
-    ],
-    busqueda: 'phishing estafa fraude suplantación',
   },
   {
     id: 'caranchos',
@@ -134,46 +127,6 @@ export const casos = [
     pendiente: true,
   },
   {
-    id: 'prestamos',
-    fecha: '2026-12-09',
-    nombre: 'Préstamos del BPS',
-    entidad: null,
-    sector: 'Seguridad social',
-    datos: 'Fraudes con préstamos a jubilados',
-    riesgo: 'Sin evaluar',
-    guias: ['fraude', 'identidad'],
-    texto:
-      'El BPS informó que detectó préstamos tramitados con cuentas o cédulas robadas y otros casos en los que engañaron a la persona para que solicitara el préstamo. El reporte no indica que se hayan vulnerado los sistemas del BPS.',
-    fuentes: [
-      [
-        'Telenoche',
-        'https://www.telenoche.com.uy/nacionales/bps-detecto-maniobras-prestamos-jubilados-y-advierte-estafas-n5408367',
-      ],
-    ],
-    tipo: 'Incidente informático',
-    busqueda: 'fraude estafa Banco de Previsión Social cuentas robadas',
-  },
-  {
-    id: 'fing',
-    fecha: '2026-12-07',
-    nombre: 'Udelar · Ingeniería',
-    entidad: 'Udelar',
-    sector: 'Educación',
-    datos: 'Promoción falsa desde cuentas oficiales',
-    riesgo: 'Sin evaluar',
-    guias: ['servicio'],
-    texto:
-      'Desde las redes de la facultad se enviaron mensajes a estudiantes y se difundió una promoción falsa. La facultad pidió ignorarlos e informó que no encontró indicios de exposición de datos estudiantiles.',
-    fuentes: [
-      [
-        'Montevideo Portal',
-        'https://www.montevideo.com.uy/Noticias/Hackearon-las-redes-sociales-de-la-Facultad-de-Ingenieria-y-enviaron-mensajes-a-alumnos-uc984783',
-      ],
-    ],
-    tipo: 'Incidente informático',
-    busqueda: 'FING Universidad de la República hackeo redes sociales',
-  },
-  {
     id: 'teanon',
     fecha: '2026-12-03',
     nombre: 'Operación Teanon',
@@ -192,26 +145,6 @@ export const casos = [
     ],
   },
   {
-    id: 'canasta',
-    fecha: '2026-11-30',
-    nombre: 'Falsas llamadas del BPS',
-    entidad: null,
-    sector: 'Seguridad social',
-    datos: 'Canasta de fin de año por WhatsApp',
-    riesgo: 'Sin evaluar',
-    guias: ['fraude'],
-    texto:
-      'El BPS advirtió que se llamaba a jubilados y pensionistas con la excusa de entregar una canasta para pedirles que mostraran su tarjeta y revelaran el PIN.',
-    fuentes: [
-      [
-        'BPS',
-        'https://www.bps.gub.uy/24808/precaucion-ante-intentos-de-estafa-vinculados-a-la-canasta-de-fin-de-ano.html',
-      ],
-    ],
-    tipo: 'Suplantación',
-    busqueda: 'phishing estafa fraude Banco de Previsión Social tarjeta débito',
-  },
-  {
     id: 'casinos',
     fecha: '2026-11-26',
     nombre: 'Casinos del Estado',
@@ -221,115 +154,23 @@ export const casos = [
     riesgo: 'Sin evaluar',
     guias: ['servicio'],
     texto:
-      'El Ministerio de Economía y Finanzas confirmó que el ataque del 21 de noviembre afectó las tareas administrativas. Las salas de Florida y Carmelo cerraron por precaución. El comunicado no informa de una filtración de datos personales.',
+      'El Ministerio de Economía y Finanzas confirmó que el ataque del 21 de noviembre afectó las tareas administrativas. Las salas de Florida y Carmelo cerraron por precaución. La de Carmelo reabrió el 28 de noviembre, aunque en diciembre algunos servicios seguían afectados. El Ministerio no informó de una filtración de datos personales.',
     fuentes: [
       [
         'Ministerio de Economía y Finanzas',
         'https://www.gub.uy/ministerio-economia-finanzas/comunicacion/noticias/comunicado-sobre-ataque-informatico-direccion-general-casinos',
       ],
+      [
+        'Carmelo Portal · Reapertura',
+        'https://www.carmeloportal.com/129573-el-casino-de-carmelo-reabrio-sus-puertas-aunque-persisten-fallas-en-el-sistema-informatico',
+      ],
+      [
+        'Carmelo Portal · 20 de diciembre',
+        'https://www.carmeloportal.com/130180-cuanto-dejo-de-recaudar-el-casino-de-carmelo-durante-el-ciberataque',
+      ],
     ],
     tipo: 'Incidente informático',
     busqueda: 'MEF Dirección General de Casinos Florida Carmelo',
-  },
-  {
-    id: 'aduanas-donacion',
-    fecha: '2026-11-06',
-    nombre: 'Falsas donaciones de Aduanas',
-    entidad: null,
-    sector: 'Gobierno',
-    datos: 'Cobros por trasladar supuestas donaciones',
-    riesgo: 'Sin evaluar',
-    guias: ['fraude'],
-    texto:
-      'Personas que se presentaban como funcionarios de Aduanas ofrecían donaciones a instituciones y les pedían que pagaran el transporte.',
-    fuentes: [
-      [
-        'Dirección Nacional de Aduanas',
-        'https://www.aduanas.gub.uy/innovaportal/v/28953/6/innova.front/alerta-a-la-poblacion-por-estafas%3A-ofrecen-donaciones-en-nombre-de-la-dna-y-cobran-transporte.html',
-      ],
-    ],
-    tipo: 'Suplantación',
-    busqueda: 'phishing estafa fraude ',
-  },
-  {
-    id: 'nobilis',
-    fecha: '2026-10-29',
-    nombre: 'Nobilis',
-    entidad: 'Nobilis',
-    sector: 'Servicios financieros',
-    datos: 'Intento de acceso desde el exterior',
-    riesgo: 'Sin evaluar',
-    guias: ['servicio'],
-    texto:
-      'El corredor de bolsa detectó un intento de acceso el 26 de octubre y avisó al Banco Central al día siguiente. Informó que su operativa no se vio afectada. El 10 de noviembre comunicó el cierre de la investigación sin identificar afectación de la información.',
-    fuentes: [
-      [
-        'El Observador',
-        'https://www.elobservador.com.uy/corredor-bolsa-informo-al-banco-central-que-sufrio-un-ataque-informatico-esta-semana-n6062010',
-      ],
-      [
-        'Brandefense · Informe Uruguay 2026',
-        'https://brandefense.io/odin-research/country-reports/uruguay-2026-es/',
-      ],
-      [
-        'BCU · Hechos relevantes de Nobilis',
-        'https://www.bcu.gub.uy/Servicios-Financieros-SSF/Paginas/InformacionInstitucion.aspx?nroinst=3530',
-      ],
-    ],
-    tipo: 'Incidente informático',
-    busqueda: 'corredor bolsa',
-  },
-  {
-    id: 'dgi-qr',
-    fecha: '2026-10-26',
-    nombre: 'Correos falsos de la DGI',
-    entidad: null,
-    sector: 'Gobierno',
-    datos: 'Devolución de impuestos con código QR',
-    riesgo: 'Sin evaluar',
-    guias: ['fraude'],
-    texto:
-      'En octubre la DGI alertó sobre correos que prometían una devolución de impuestos y pedían datos de tarjetas mediante un código QR. En diciembre advirtió sobre mensajes que pedían confirmar datos bancarios para cobrar una supuesta devolución de IRPF de 2025.',
-    fuentes: [
-      [
-        'DGI',
-        'https://www.gub.uy/direccion-general-impositiva/comunicacion/noticias/alerta-correos-electronicos-fraudulentos',
-      ],
-      [
-        'Montevideo Portal',
-        'https://www.montevideo.com.uy/Noticias/DGI-alerto-por-correos-falsos-que-ofrecen-devoluciones-de-IRPF-y-piden-datos-bancarios-uc985336',
-      ],
-      [
-        'DGI · Diciembre',
-        'https://www.gub.uy/direccion-general-impositiva/comunicacion/noticias/alertamos-contribuyentes-intentos-estafa-devoluciones-irpf-1',
-      ],
-    ],
-    tipo: 'Suplantación',
-    busqueda: 'IRPF phishing fraude estafa tarjetas datos bancarios',
-  },
-  {
-    id: 'antel-llamadas',
-    fecha: '2026-09-17',
-    nombre: 'Falsas llamadas de Antel',
-    entidad: null,
-    sector: 'Telecomunicaciones',
-    datos: 'Llamadas de supuestos empleados',
-    riesgo: 'Sin evaluar',
-    guias: ['fraude'],
-    texto:
-      'La Policía de Lavalleja informó que recibió denuncias por intentos de fraude y estafas consumadas. Quienes llamaban se hacían pasar por personal de Antel.',
-    fuentes: [
-      [
-        'Ministerio del Interior',
-        'https://www.gub.uy/ministerio-interior/comunicacion/noticias/advierten-sobre-estafas-fraudes-llamadas-nombre-antel',
-      ],
-      [
-        'Subrayado',
-        'https://www.subrayado.com.uy/estafadores-se-hicieron-pasar-funcionarios-antel-y-le-robaron-mas-1millon-una-mujer-n1018344',
-      ],
-    ],
-    tipo: 'Suplantación',
-    busqueda: 'phishing estafa fraude Lavalleja',
   },
   {
     id: 'blanco',
@@ -351,26 +192,6 @@ export const casos = [
     busqueda: 'Gunra información financiera declaraciones fiscales',
   },
   {
-    id: 'mtop-sms',
-    fecha: '2026-08-07',
-    nombre: 'Falsos mensajes del MTOP',
-    entidad: null,
-    sector: 'Transporte',
-    datos: 'Avisos de infracciones de tránsito',
-    riesgo: 'Sin evaluar',
-    guias: ['fraude'],
-    texto:
-      'El ministerio alertó sobre mensajes que pedían datos personales o bancarios por supuestas infracciones. Aclaró que sus SMS oficiales no piden esos datos ni exigen abrir enlaces.',
-    fuentes: [
-      [
-        'MTOP',
-        'https://www.gub.uy/ministerio-transporte-obras-publicas/comunicacion/comunicados/mtop-alerta-sobre-mensajes-fraudulentos',
-      ],
-    ],
-    tipo: 'Suplantación',
-    busqueda: 'phishing estafa fraude sms smishing multas',
-  },
-  {
     id: 'mpp',
     fecha: '2026-07-31',
     nombre: 'MPP',
@@ -389,24 +210,6 @@ export const casos = [
     ],
     tipo: 'Incidente informático',
     busqueda: 'hackeo Movimiento de Participación Popular',
-  },
-  {
-    id: 'tacuarembo',
-    fecha: '2026-07-22',
-    nombre: 'Falsos inspectores de Tacuarembó',
-    entidad: null,
-    sector: 'Gobierno',
-    datos: 'Transferencias por supuestas inspecciones',
-    riesgo: 'Sin evaluar',
-    guias: ['fraude'],
-    texto:
-      'La Intendencia denunció llamadas de falsos inspectores de Bromatología que pedían transferencias a comercios de alimentos. En 2023 ya había alertado de la misma maniobra.',
-    fuentes: [
-      ['Intendencia de Tacuarembó · 2026', 'https://tacuarembo.gub.uy/?p=36932'],
-      ['Intendencia de Tacuarembó · 2023', 'https://tacuarembo.gub.uy/?p=23567'],
-    ],
-    tipo: 'Suplantación',
-    busqueda: 'phishing estafa fraude ',
   },
   {
     id: 'clinicas',
@@ -575,30 +378,6 @@ export const casos = [
     busqueda: 'Antel usuarios contraseñas Tickantel entradas',
   },
   {
-    id: 'sucive-sms',
-    fecha: '2026-04-30',
-    nombre: 'Falsos avisos del Sucive',
-    entidad: null,
-    sector: 'Transporte',
-    datos: 'SMS sobre multas y deudas ficticias',
-    riesgo: 'Sin evaluar',
-    guias: ['fraude'],
-    texto:
-      'El Congreso de Intendentes advirtió sobre mensajes que pedían pagar multas o deudas a través de enlaces. Reiteró el aviso en noviembre. Es una suplantación del Sucive.',
-    fuentes: [
-      [
-        'Congreso de Intendentes · Abril',
-        'https://www.gub.uy/congreso-intendentes/comunicacion/noticias/alerta-mensajes-falsos-suplantan-sucive',
-      ],
-      [
-        'Congreso de Intendentes · Noviembre',
-        'https://www.gub.uy/congreso-intendentes/comunicacion/noticias/alertan-nuevamente-mensajes-falsos-suplantan-identidad-del-sucive',
-      ],
-    ],
-    tipo: 'Suplantación',
-    busqueda: 'phishing estafa fraude smishing patente',
-  },
-  {
     id: 'cinestrenos',
     fecha: '2026-04-21',
     nombre: 'Montevideo COMM · Cinestrenos',
@@ -619,21 +398,6 @@ export const casos = [
     busqueda: '',
   },
   {
-    id: 'tacuarembo-tributos',
-    fecha: '2026-03-20',
-    nombre: 'Falsas llamadas de la Intendencia de Tacuarembó',
-    entidad: null,
-    sector: 'Gobierno',
-    datos: 'Cobros de supuestas deudas de tributos',
-    riesgo: 'Sin evaluar',
-    guias: ['fraude'],
-    texto:
-      'La Intendencia alertó sobre llamadas que reclamaban pagos de supuestas deudas tributarias en su nombre.',
-    fuentes: [['Intendencia de Tacuarembó', 'https://tacuarembo.gub.uy/?p=35613']],
-    tipo: 'Suplantación',
-    busqueda: 'phishing estafa fraude ',
-  },
-  {
     id: 'florida',
     fecha: '2026-03-10',
     nombre: 'Junta Departamental de Florida',
@@ -651,60 +415,6 @@ export const casos = [
       ],
     ],
     pendiente: true,
-  },
-  {
-    id: 'alfa',
-    fecha: '2026-03-06',
-    nombre: 'Alfa Plast',
-    entidad: 'Alfa Plast',
-    sector: 'Industria',
-    datos: 'Foto exhibida sin consentimiento',
-    riesgo: 'Medio',
-    guias: ['privacidad'],
-    texto:
-      'La URCDP constató que la empresa exhibió la imagen de una persona en un cartel a la vista del público sin su consentimiento. La resolución también menciona que había bases de datos sin registrar.',
-    sancion: 'Apercibimiento',
-    fuentes: [
-      [
-        'URCDP · Resolución 4/026',
-        'https://www.gub.uy/unidad-reguladora-control-datos-personales/institucional/normativa/resolucion-n-4026-denuncia',
-      ],
-    ],
-  },
-  {
-    id: 'ursea',
-    fecha: '2026-02-24',
-    nombre: 'Falsos funcionarios de URSEA',
-    entidad: null,
-    sector: 'Energía',
-    datos: 'Llamadas y mensajes para pedir datos bancarios',
-    riesgo: 'Sin evaluar',
-    guias: ['fraude'],
-    texto:
-      'La URSEA informó que personas que se hacían pasar por funcionarios usaban imágenes institucionales para solicitar información bancaria.',
-    fuentes: [
-      [
-        'URSEA · Comunicado (PDF)',
-        'https://www.gub.uy/unidad-reguladora-servicios-energia-agua/sites/unidad-reguladora-servicios-energia-agua/files/2026-02/Comunicado%20a%20la%20Ciudadan%C3%ADa.docx.pdf',
-      ],
-    ],
-    tipo: 'Suplantación',
-    busqueda: 'phishing estafa fraude ',
-  },
-  {
-    id: 'bps',
-    fecha: '2026-01-26',
-    nombre: 'Correos falsos del BPS',
-    entidad: null,
-    sector: 'Seguridad social',
-    datos: 'Correos que solicitaban datos personales',
-    riesgo: 'Sin evaluar',
-    guias: ['fraude'],
-    texto:
-      'El Banco de Previsión Social advirtió que circulaban mensajes de correo que imitaban al organismo para obtener información personal.',
-    fuentes: [['BPS', 'https://www.bps.gub.uy/23839/alerta-por-intentos-de-fraude-phishing.html']],
-    tipo: 'Suplantación',
-    busqueda: 'phishing estafa fraude Banco de Previsión Social',
   },
   {
     id: 'bhu',
@@ -838,34 +548,6 @@ export const casos = [
     ],
   },
   {
-    id: 'maldonado',
-    fecha: '2025-09-26',
-    nombre: 'Falsos inspectores de Maldonado',
-    entidad: null,
-    sector: 'Gobierno',
-    datos: 'Pedidos de depósitos a comerciantes',
-    riesgo: 'Sin evaluar',
-    guias: ['fraude'],
-    texto:
-      'La Intendencia alertó sobre mensajes de WhatsApp y SMS a comerciantes de Piriápolis. Quienes pedían los depósitos se presentaban como funcionarios de Higiene. En 2024 ya se habían denunciado pedidos similares por supuestas habilitaciones.',
-    fuentes: [
-      [
-        'Intendencia de Maldonado · 2025',
-        'https://maldonado.gub.uy/noticias/advierten-sobre-pedidos-depositos-comerciantes-falsos-funcionarios-higiene',
-      ],
-      [
-        'Intendencia de Maldonado · 2024',
-        'https://www.maldonado.gub.uy/noticias/maniobras-caracteristicas-estafa-fueron-puestas-conocimiento-policia-nuevamente',
-      ],
-      [
-        'Municipio de Maldonado · 2026',
-        'https://www.maldonado.gub.uy/noticias/municipio-maldonado-alerta-sobre-llamados-fraudulentos',
-      ],
-    ],
-    tipo: 'Suplantación',
-    busqueda: 'phishing estafa fraude Piriápolis sms WhatsApp',
-  },
-  {
     id: 'corte',
     fecha: '2025-09-22',
     nombre: 'Corte Electoral',
@@ -888,46 +570,6 @@ export const casos = [
       ],
     ],
     pendiente: true,
-  },
-  {
-    id: 'ancap',
-    fecha: '2025-09-19',
-    nombre: 'Falsas inversiones en ANCAP',
-    entidad: null,
-    sector: 'Energía',
-    datos: 'Nota de prensa falsa para captar inversiones',
-    riesgo: 'Sin evaluar',
-    guias: ['fraude'],
-    texto:
-      'ANCAP denunció una publicación que imitaba a El Observador y usaba imágenes de autoridades para promocionar supuestas inversiones.',
-    fuentes: [
-      [
-        'ANCAP',
-        'https://www.ancap.com.uy/20895/6/ancap-advierte-sobre-estafa-digital-que-promueve-falsas-inversiones.html',
-      ],
-    ],
-    tipo: 'Suplantación',
-    busqueda: 'phishing estafa fraude ',
-  },
-  {
-    id: 'dgi-sms',
-    fecha: '2025-06-16',
-    nombre: 'Falsos mensajes de la DGI',
-    entidad: null,
-    sector: 'Gobierno',
-    datos: 'Reembolsos de impuestos por SMS',
-    riesgo: 'Sin evaluar',
-    guias: ['fraude'],
-    texto:
-      'La Dirección General Impositiva advirtió que circulaban mensajes sobre un supuesto reembolso de impuestos.',
-    fuentes: [
-      [
-        'DGI',
-        'https://www.gub.uy/direccion-general-impositiva/comunicacion/noticias/alerta-contribuyentes-sobre-mensajes-enganosos',
-      ],
-    ],
-    tipo: 'Suplantación',
-    busqueda: 'phishing estafa fraude smishing',
   },
   {
     id: 'mtss',
@@ -955,30 +597,6 @@ export const casos = [
     ],
   },
   {
-    id: 'correo',
-    fecha: '2025-06-02',
-    nombre: 'Falsos avisos del Correo Uruguayo',
-    entidad: null,
-    sector: 'Logística',
-    datos: 'Mensajes de entrega y sorteos falsos',
-    riesgo: 'Sin evaluar',
-    guias: ['fraude'],
-    texto:
-      'El Correo advirtió sobre mensajes, correos electrónicos y sorteos que usaban su imagen para pedir información de pago. Algunos avisos decían que había que pagar para recibir un envío pendiente.',
-    fuentes: [
-      [
-        'Ministerio de Industria, Energía y Minería',
-        'https://www.gub.uy/ministerio-industria-energia-mineria/comunicacion/noticias/correo-uruguayo-alerta-sobre-fraudes-digitales-suplantan-su-identidad',
-      ],
-      [
-        'Subrayado',
-        'https://www.subrayado.com.uy/correo-uruguayo-alerta-fraudes-digitales-traves-sms-e-mail-y-publicaciones-redes-sociales-n978739/amp',
-      ],
-    ],
-    tipo: 'Suplantación',
-    busqueda: 'phishing estafa fraude smishing sms paquetes envíos',
-  },
-  {
     id: 'vehiculos',
     fecha: '2025-06-01',
     nombre: 'Datos de conductores',
@@ -1001,26 +619,6 @@ export const casos = [
     ],
     busqueda: 'sucive vehículos',
     pendiente: true,
-  },
-  {
-    id: 'quimica',
-    fecha: '2025-04-30',
-    nombre: 'Udelar · Química',
-    entidad: 'Udelar',
-    sector: 'Educación',
-    datos: 'Toma de la cuenta de X',
-    riesgo: 'Sin evaluar',
-    guias: ['servicio'],
-    texto:
-      'La Facultad de Química informó el 9 de abril que alguien tomó el control de su cuenta y publicó contenido ajeno a la institución.',
-    fuentes: [
-      [
-        'Subrayado',
-        'https://www.subrayado.com.uy/ciberdelitos-contra-sitios-web-del-estado-agesic-alerta-registra-siete-casos-el-1-marzo-n975885/amp',
-      ],
-    ],
-    tipo: 'Incidente informático',
-    busqueda: 'Universidad de la República Twitter hackeo',
   },
   {
     id: 'tvciudad',
@@ -1128,26 +726,6 @@ export const casos = [
       ],
     ],
     busqueda: 'Universidad de la República',
-  },
-  {
-    id: 'fiscalia',
-    fecha: '2025-03-31',
-    nombre: 'Fiscalía General de la Nación',
-    entidad: 'Fiscalía General de la Nación',
-    sector: 'Gobierno',
-    datos: 'Intento de ataque informático',
-    riesgo: 'Sin evaluar',
-    guias: ['servicio'],
-    texto:
-      'Fiscalía informó que detectó un intento de ataque. Su vocero descartó que se hubiera accedido a información sensible.',
-    fuentes: [
-      [
-        'Subrayado',
-        'https://www.subrayado.com.uy/fiscalia-reporta-intento-ataque-cibernetico-y-asegura-que-no-hubo-acceso-informacion-sensible-n973285',
-      ],
-    ],
-    tipo: 'Incidente informático',
-    busqueda: '',
   },
   {
     id: 'eficiencia',
@@ -1282,9 +860,10 @@ export const casos = [
     nombre: 'DINACIA',
     entidad: 'DINACIA',
     sector: 'Gobierno',
-    datos: 'Celular y foto publicados en la web',
-    riesgo: 'Medio',
-    guias: ['contacto', 'privacidad'],
+    datos: 'Alteración del sitio web de DINACIA',
+    tipo: 'Incidente informático',
+    riesgo: 'Sin evaluar',
+    guias: ['servicio'],
     texto:
       'Alguien alteró la página de la Dirección Nacional de Aviación Civil e Infraestructura Aeronáutica y publicó el celular personal y una foto del presidente de la República. La publicación no demuestra que los datos salieran de una base del organismo.',
     fuentes: [
@@ -1294,7 +873,7 @@ export const casos = [
       ],
     ],
     icono: 'gobierno.png',
-    busqueda: 'teléfono aviación civil',
+    busqueda: 'hackeo aviación civil',
   },
   {
     id: 'buquebus',
@@ -1338,47 +917,6 @@ export const casos = [
       ],
     ],
     icono: 'gobierno.png',
-  },
-  {
-    id: 'inversiones',
-    fecha: '2025-01-24',
-    nombre: 'Anuncios falsos del BCU',
-    entidad: null,
-    sector: 'Banca',
-    datos: 'Ofertas de créditos e inversiones en redes',
-    riesgo: 'Sin evaluar',
-    guias: ['fraude'],
-    texto:
-      'El Banco Central advirtió sobre anuncios que usaban su nombre e imagen para ofrecer créditos o inversiones. En febrero alertó de un video falso que imitaba a su presidente.',
-    fuentes: [
-      [
-        'BCU · Enero',
-        'https://www.bcu.gub.uy/Comunicaciones/Paginas/Detalle-Noticia.aspx?noticia=410&title=Advertencia-sobre-anuncios-falsos-que-utilizan-el-nombre-y-la-imagen-del-Banco-Central-del-Uruguay-',
-      ],
-      [
-        'BCU · Febrero',
-        'https://www.bcu.gub.uy/Comunicaciones/Paginas/Detalle-Noticia.aspx?noticia=413&title=El-BCU-advierte-sobre-un-nuevo-video-falso-con-la-imagen-del-presidente-Washington-Ribeiro',
-      ],
-    ],
-    tipo: 'Suplantación',
-    busqueda: 'phishing estafa fraude Banco Central',
-  },
-  {
-    id: 'ute',
-    fecha: '2025-01-14',
-    nombre: 'Falsos mensajes de UTE',
-    entidad: null,
-    sector: 'Energía',
-    datos: 'Descuentos y cambios de medidor por WhatsApp',
-    riesgo: 'Sin evaluar',
-    guias: ['fraude'],
-    texto:
-      'UTE advirtió que terceros usaban su imagen para ofrecer descuentos o coordinar supuestos cambios de medidor y cortes de servicio.',
-    fuentes: [
-      ['UTE', 'https://portal.ute.com.uy/comunicados/advertencia-por-modalidad-de-estafa-por-whatsapp'],
-    ],
-    tipo: 'Suplantación',
-    busqueda: 'phishing estafa fraude ',
   },
   {
     id: 'msp',
@@ -1693,11 +1231,11 @@ export const casos = [
     nombre: 'Hotel Colón de Piriápolis',
     entidad: 'Hotel Colón de Piriápolis',
     sector: 'Turismo',
-    datos: 'Cobro de reservas por una cuenta de WhatsApp robada',
+    datos: 'Acceso no autorizado al WhatsApp de reservas',
     riesgo: 'Sin evaluar',
-    guias: ['fraude'],
+    guias: ['servicio'],
     texto:
-      'Terceros tomaron el control del WhatsApp del hotel y lo usaron para solicitar pagos por reservas. El hotel recuperó la cuenta el 21 de diciembre.',
+      'Terceros tomaron el control de la cuenta de WhatsApp que el hotel usaba para gestionar reservas. El hotel recuperó el acceso el 21 de diciembre. Las fuentes no confirman una filtración de datos de huéspedes.',
     fuentes: [
       [
         'Subrayado',
@@ -1709,27 +1247,7 @@ export const casos = [
       ],
     ],
     tipo: 'Incidente informático',
-    busqueda: 'estafa Maldonado hackeo',
-  },
-  {
-    id: 'cuentas',
-    fecha: '2024-12-04',
-    nombre: 'Usuarios de DGI y República AFAP',
-    entidad: null,
-    sector: 'Sin identificar',
-    datos: 'Accesos a cuentas personales',
-    riesgo: 'Alto',
-    guias: ['clave', 'privacidad'],
-    texto:
-      'El Observador informó que se ofrecían accesos a cuentas de usuarios. El CERTuy descartó que se hubiera comprometido la infraestructura de la DGI o de República AFAP. Se desconoce el alcance de la oferta.',
-    fuentes: [
-      [
-        'El Observador',
-        'https://www.elobservador.com.uy/ciencia-y-tecnologia/hackers-accedieron-cuentas-usuarios-la-dgi-y-republica-afap-y-aseguran-poder-hacer-tramites-su-nombre-n5973497',
-      ],
-    ],
-    pendiente: true,
-    busqueda: 'Dirección General Impositiva credenciales',
+    busqueda: 'Maldonado hackeo',
   },
   {
     id: 'afap',
@@ -1974,26 +1492,6 @@ export const casos = [
     ],
   },
   {
-    id: 'minas',
-    fecha: '2024-02-01',
-    nombre: 'Página falsa de un comercio de Minas',
-    entidad: null,
-    sector: 'Comercio',
-    datos: 'Cobros por pedidos que nunca llegaron',
-    riesgo: 'Sin evaluar',
-    guias: ['fraude'],
-    texto:
-      'Un comerciante denunció que una página usaba el nombre de su negocio para ofrecer productos. El Ministerio del Interior informó que hubo personas que pagaron y no recibieron sus pedidos.',
-    fuentes: [
-      [
-        'Ministerio del Interior',
-        'https://www.gub.uy/ministerio-interior/comunicacion/noticias/advertencia-comerciante-minas-denuncio-estafas-usuarios-utilizaron-pagina-web',
-      ],
-    ],
-    tipo: 'Suplantación',
-    busqueda: 'phishing estafa fraude Lavalleja',
-  },
-  {
     id: 'antel-app',
     fecha: '2023-12-22',
     nombre: 'Antel · Aplicación móvil',
@@ -2069,26 +1567,6 @@ export const casos = [
     ],
     tipo: 'Incidente informático',
     busqueda: 'ransomware',
-  },
-  {
-    id: 'familiares',
-    fecha: '2023-12-19',
-    nombre: 'Madres y Familiares de Uruguayos Detenidos Desaparecidos',
-    entidad: 'Madres y Familiares de Uruguayos Detenidos Desaparecidos',
-    sector: 'Organizaciones sociales',
-    datos: 'Toma de la cuenta de Instagram',
-    riesgo: 'Sin evaluar',
-    guias: ['servicio'],
-    texto:
-      'La organización informó que perdió el control de su cuenta de Instagram y anunció un nuevo perfil.',
-    fuentes: [
-      [
-        'Madres y Familiares',
-        'https://desaparecidos.org.uy/2023/12/importante-comunicado-sobre-nuestra-red-social-instagram/',
-      ],
-    ],
-    tipo: 'Incidente informático',
-    busqueda: 'hackeo redes sociales',
   },
   {
     id: 'antel',
@@ -2383,26 +1861,6 @@ export const casos = [
     busqueda: 'nombres teléfonos',
   },
   {
-    id: 'aduanas-envios',
-    fecha: '2023-01-31',
-    nombre: 'Notificaciones falsas de Aduanas',
-    entidad: null,
-    sector: 'Gobierno',
-    datos: 'Supuestos impuestos por envíos del exterior',
-    riesgo: 'Sin evaluar',
-    guias: ['fraude'],
-    texto:
-      'Aduanas advirtió sobre avisos que exigían pagar impuestos para recibir dinero o regalos del exterior.',
-    fuentes: [
-      [
-        'Dirección Nacional de Aduanas',
-        'https://www.aduanas.gub.uy/innovaportal/v/24845/6/innova.front/aduana-alerta-ante-dos-nuevas-modalidades-de-estafa-vinculadas-a-envios-del-exterior.html',
-      ],
-    ],
-    tipo: 'Suplantación',
-    busqueda: 'phishing estafa fraude ',
-  },
-  {
     id: 'inscripcion',
     fecha: '2022-12-29',
     nombre: 'Inscripción escolar',
@@ -2636,21 +2094,6 @@ export const casos = [
     busqueda: 'ransomware defensa',
   },
   {
-    id: 'bcu-llamadas',
-    fecha: '2020-12-09',
-    nombre: 'Falsas llamadas del BCU',
-    entidad: null,
-    sector: 'Banca',
-    datos: 'Pedidos de información bancaria',
-    riesgo: 'Sin evaluar',
-    guias: ['fraude'],
-    texto:
-      'El Banco Central advirtió sobre llamadas de falsos funcionarios que pedían información de tarjetas, cuentas y contraseñas.',
-    fuentes: [['BCU · Comunicado (PDF)', 'https://www.bcu.gub.uy/Comunicados/seggco20265.pdf']],
-    tipo: 'Suplantación',
-    busqueda: 'phishing estafa fraude Banco Central tarjetas contraseñas',
-  },
-  {
     id: 'ues',
     fecha: '2020-12-08',
     nombre: 'UES',
@@ -2676,11 +2119,11 @@ export const casos = [
     nombre: 'Ceibal · CREA',
     entidad: 'Ceibal',
     sector: 'Educación',
-    datos: 'Suplantación de cuentas docentes',
+    datos: 'Acceso no autorizado a cuentas docentes',
     riesgo: 'Sin evaluar',
     guias: ['servicio'],
     texto:
-      'Ceibal confirmó que terceros se hicieron pasar por docentes para publicar contenido inapropiado en la plataforma. Descartó una intrusión en el sistema central.',
+      'Ceibal confirmó que terceros usaron cuentas docentes para publicar contenido en CREA sin autorización. Descartó una intrusión en el sistema central.',
     fuentes: [
       [
         'El País',
@@ -2890,23 +2333,6 @@ export const casos = [
     busqueda: 'nombres correos direcciones',
   },
   {
-    id: 'canelones',
-    fecha: '2018-02-21',
-    nombre: 'Falsas llamadas de la Intendencia de Canelones',
-    entidad: null,
-    sector: 'Gobierno',
-    datos: 'Extorsión por supuesta falta de documentación',
-    riesgo: 'Sin evaluar',
-    guias: ['fraude'],
-    texto:
-      'La Intendencia denunció que personas que se hacían pasar por jerarcas llamaban por supuestas irregularidades en la documentación de habilitaciones.',
-    fuentes: [
-      ['Intendencia de Canelones', 'https://www.imcanelones.gub.uy/noticias/comunicado-poblacion-2'],
-    ],
-    tipo: 'Suplantación',
-    busqueda: 'phishing estafa fraude ',
-  },
-  {
     id: 'circulo',
     fecha: '2017-09-14',
     nombre: 'Círculo Católico',
@@ -2923,26 +2349,6 @@ export const casos = [
         'https://www.subrayado.com.uy/hacker-exigio-dinero-no-revelar-lista-pacientes-cancer-y-vih-n70727',
       ],
     ],
-  },
-  {
-    id: 'ine',
-    fecha: '2017-07-26',
-    nombre: 'Cuentas falsas del INE',
-    entidad: null,
-    sector: 'Gobierno',
-    datos: 'Encuestas apócrifas en redes sociales',
-    riesgo: 'Sin evaluar',
-    guias: ['fraude'],
-    texto:
-      'El Instituto Nacional de Estadística identificó cuentas que usaban su nombre para difundir encuestas ajenas al organismo.',
-    fuentes: [
-      [
-        'Presidencia',
-        'https://www.gub.uy/presidencia/comunicacion/noticias/instituto-nacional-estadistica-advierte-usurpacion-identidad-redes-sociales',
-      ],
-    ],
-    tipo: 'Suplantación',
-    busqueda: 'phishing estafa fraude Instituto Nacional de Estadística',
   },
   {
     id: 'wannacry',
@@ -2963,26 +2369,6 @@ export const casos = [
     ],
     tipo: 'Incidente informático',
     busqueda: 'ransomware cifrado malware',
-  },
-  {
-    id: 'malware-2017',
-    fecha: '2017-02-17',
-    nombre: 'Instituciones uruguayas',
-    entidad: null,
-    sector: 'Sin identificar',
-    datos: 'Campaña internacional de software malicioso',
-    riesgo: 'Sin evaluar',
-    guias: ['servicio'],
-    texto:
-      'ESET identificó instituciones de Uruguay entre los objetivos de una campaña internacional. No precisó cuántas organizaciones locales resultaron afectadas ni qué datos pudieron quedar expuestos.',
-    fuentes: [
-      [
-        'ESET · WeLiveSecurity',
-        'https://www.welivesecurity.com/la-es/2017/02/17/malware-bancos-polacos-instituciones-en-latinoamerica/',
-      ],
-    ],
-    tipo: 'Incidente informático',
-    busqueda: 'malware',
   },
   {
     id: 'panama',

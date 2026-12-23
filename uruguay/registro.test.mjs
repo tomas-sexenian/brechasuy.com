@@ -32,14 +32,15 @@ test('destaca los casos graves más recientes sin incluir exposiciones pendiente
   )
 })
 
-test('distingue las campañas de los incidentes y las exposiciones', () => {
-  assert.ok(buscar('phishing').some((c) => tipo(c) === 'Suplantación'))
+test('solo incluye exposiciones de datos e incidentes de seguridad', () => {
+  assert.deepEqual(tipos, ['Exposición de datos', 'Incidente informático'])
+  assert.ok(!casos.some((c) => ['sorteos', 'prestamos', 'dgi-qr'].includes(c.id)))
+  assert.ok(buscar('reservas').some((c) => c.id === 'hotel-colon' && tipo(c) === 'Incidente informático'))
   assert.ok(buscar('incidente midinero').some((c) => c.id === 'midinero'))
   assert.ok(buscar('filtración TuID').some((c) => c.id === 'tuid' && !c.pendiente))
   for (const c of casos) {
     assert.ok(tipos.includes(tipo(c)))
     if (c.pendiente) assert.equal(tipo(c), 'Exposición de datos')
-    if (tipo(c) === 'Suplantación') assert.equal(c.entidad, null)
   }
 })
 

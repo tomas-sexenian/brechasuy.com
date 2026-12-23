@@ -26,7 +26,7 @@ const date = (c) => {
 }
 function organization(c, group = false) {
   const logo = group && c.entidad === 'Antel' ? 'antel.ico' : c.icono
-  const marks = { teanon: '◎', job: 'J', florida: 'JF', alfa: 'AP', ort: 'ORT', guyer: 'G' }
+  const marks = { teanon: '◎', job: 'J', florida: 'JF', ort: 'ORT', guyer: 'G' }
   const symbol = logo
     ? `<img class="logo" src="assets/${logo}" alt="">`
     : `<span class="logo ${c.id}" aria-hidden="true">${marks[c.id] || c.nombre[0]}</span>`
@@ -185,10 +185,6 @@ const guides = {
     'Servicio interrumpido o sitio alterado',
     'Consultá los avisos oficiales de la organización por otro canal. Si una operación quedó pendiente, comprobá su estado antes de repetirla. Si ves mensajes extraños en la página, evitá ingresar datos.',
   ],
-  fraude: [
-    'Mensaje, llamada o anuncio sospechoso',
-    'Contactá a la organización por un canal que ya conozcas. Evitá los enlaces del mensaje. Si compartiste una clave, cambiala desde el sitio oficial. Si diste datos de pago, llamá a tu banco.',
-  ],
   identidad: [
     'Cédula, pasaporte o huella',
     'Consultá a la organización qué datos tuyos quedaron expuestos. Si te llega un pedido para validar tu identidad, contactá a la entidad por su canal oficial. No mandes una foto de la cédula por respuesta.',
@@ -340,10 +336,11 @@ function route(hash) {
       return page(
         'Criterios y privacidad',
         `
-      <p>Incluimos incidentes y campañas con impacto u objetivos documentados en Uruguay. Usamos comunicados, resoluciones, informes y prensa. Las conversaciones en foros sirven para encontrar pistas. No alcanzan por sí solas para publicar un caso.</p>
-      <p>En "Exposición de datos" agrupamos las divulgaciones y accesos a datos personales, incluidos los avisos pendientes. En "Incidente informático" figuran ataques o intentos sin una filtración personal acreditada. La categoría "Suplantación" reúne campañas que usan el nombre de una institución, sin atribuirle una brecha.</p>
+      <p>Registramos filtraciones, accesos sin autorización y ataques que afectaron a sitios, sistemas o servicios que manejan datos en Uruguay. Consultamos comunicados, resoluciones, informes y prensa. Los foros nos sirven para encontrar pistas que después verificamos.</p>
+      <p>Una estafa por sí sola queda fuera del registro. Solo la mencionamos en la ficha de una filtración cuando una fuente documenta que se usaron los datos filtrados para cometerla.</p>
+      <p>En "Exposición de datos" reunimos casos de acceso o divulgación de datos personales sin autorización. En "Incidente informático" incluimos ataques que afectaron un sistema o servicio sin que se haya confirmado la exposición de datos personales.</p>
       <p>Marcamos "Exposición sin confirmar" cuando hay un aviso o un incidente, pero las fuentes no permiten asegurar que alguien haya visto o copiado datos personales. Podés ocultar esos casos con los filtros.</p>
-      <p>La fecha es la de la primera fuente de la ficha. Puede ser posterior al hecho. Agrupamos los avisos repetidos sobre la misma campaña. Cuando una divulgación afecta a varias organizaciones, puede haber una ficha por organización. El total cuenta fichas, no ataques independientes. El registro es parcial y no equivale al total del CERTuy. Los casos sin origen identificado y las suplantaciones externas quedan fuera de la lista de organizaciones. En esa lista mostramos la fecha más reciente y el mayor riesgo entre los resultados.</p>
+      <p>La fecha es la de la primera fuente de la ficha. Puede ser posterior al hecho. Agrupamos los avisos sobre el mismo hecho. Cuando una divulgación afecta a varias organizaciones, puede haber una ficha por organización. El total cuenta fichas, no ataques independientes. El registro es parcial y no equivale al total del CERTuy. Los casos sin origen identificado quedan fuera de la lista de organizaciones. En esa lista mostramos la fecha más reciente y el mayor riesgo entre los resultados.</p>
       <h3>Riesgo para las personas</h3>
       <p>Es una estimación propia del posible daño si los datos se exponen. No indica la probabilidad de que haya ocurrido ni atribuye responsabilidad legal.</p>
       <p><b>Muy alto.</b> Datos médicos o biométricos.<br><b>Alto.</b> Documentos de identidad, claves, datos financieros o expedientes de menores.<br><b>Medio.</b> Datos de contacto, fotos, fechas de nacimiento, datos laborales o perfiles educativos.<br><b>Bajo.</b> Solo direcciones de correo.<br><b>Sin evaluar.</b> No se conoce el alcance o no hay datos personales que evaluar.</p>

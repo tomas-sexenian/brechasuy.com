@@ -3,7 +3,7 @@ import { riesgos, graves } from '../src/data/registro.ts'
 import { casos } from './casos.js'
 
 export const tipo = (c) => c.tipo ?? 'Exposición de datos'
-export const tipos = ['Exposición de datos', 'Incidente informático', 'Suplantación']
+export const tipos = ['Exposición de datos', 'Incidente informático']
 export const levels = [...riesgos, 'Sin evaluar']
 export const rank = (c) => levels.indexOf(c.riesgo)
 export const byDate = (a, b) => b.fecha.localeCompare(a.fecha)
