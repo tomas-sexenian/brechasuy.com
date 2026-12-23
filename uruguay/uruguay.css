@@ -20,6 +20,9 @@
 .intro .manifest {
   margin-top: 14px;
 }
+.intro h1 {
+  font-size: clamp(40px, 13vw, 100px);
+}
 .intro h1 span {
   max-width: 440px;
 }

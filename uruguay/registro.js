@@ -330,7 +330,7 @@ function route(hash) {
       )
     case '#manifiesto':
       return page(
-        'Por qué existe brechas.uy',
+        'Por qué existe brechasuy.com',
         `
       <p>Si una organización que usás anuncia un incidente, querés saber qué pasó, si tus datos están en riesgo y qué podés hacer.</p>
       <p>Reunimos en un solo lugar los avisos de empresas, organismos y medios de Uruguay. Cada ficha enlaza las fuentes para que puedas leerlas y ver qué se confirmó.</p>
@@ -374,7 +374,7 @@ function navigate() {
     return
   }
   $('#detail').innerHTML = body
-  document.title = $('#title').textContent + ' · brechas.uy'
+  document.title = $('#title').textContent + ' · brechasuy.com'
   if (!dialog.open) dialog.showModal()
   $('#detail').scrollTop = 0
   $('#close').focus({ preventScroll: true })
@@ -484,7 +484,7 @@ function download(format) {
   })
   const a = document.createElement('a')
   a.href = URL.createObjectURL(blob)
-  a.download = 'brechas-uy.' + format
+  a.download = 'brechasuy.com.' + format
   a.click()
   setTimeout(() => URL.revokeObjectURL(a.href), 1000)
 }

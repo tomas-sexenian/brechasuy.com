@@ -1,4 +1,4 @@
-# [brechas.uy](https://tomas-sexenian.github.io/brechas.uy/)
+# [brechasuy.com](https://brechasuy.com/)
 
 Registro de brechas de datos, incidentes de ciberseguridad y suplantaciones en Uruguay.
 
@@ -47,4 +47,4 @@ Los íconos de las organizaciones se usan para identificarlas y pertenecen a sus
 
 La web se sirve desde la raíz de la rama `gh-pages`. Los cambios de `main` no se publican automáticamente.
 
-Para preparar una publicación, ejecutá `bun run build:ci` y después `bun run build --site https://tomas-sexenian.github.io --base /brechas.uy`. Publicá el contenido de `dist/` en la raíz de `gh-pages` con un archivo vacío `.nojekyll` para conservar los recursos de `_astro/`. La ruta base corresponde al nombre del repositorio.
+Ejecutá `bun run build:ci` y publicá el contenido de `dist/` en la raíz de `gh-pages`. Incluí `CNAME` para conservar el dominio `brechasuy.com` y `.nojekyll` para que GitHub Pages sirva los archivos de `_astro/`.

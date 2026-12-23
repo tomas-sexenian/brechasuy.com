@@ -34,8 +34,9 @@ const porRiesgo: [string, number][] = levels.map(n => [n, casos.filter(c => c.ri
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <title>Brechas de datos e incidentes de ciberseguridad en Uruguay · brechas.uy</title>
+  <title>Brechas de datos e incidentes de ciberseguridad en Uruguay · brechasuy.com</title>
   <meta name="description" content="Consultá incidentes de ciberseguridad, exposiciones de datos y suplantaciones en Uruguay. Buscá por organización, revisá las fuentes y conocé qué hacer si te afecta.">
+  <link rel="canonical" href={Astro.site}>
   <link rel="icon" href="assets/huella.svg">
 </head>
 <body>
@@ -51,7 +52,7 @@ const porRiesgo: [string, number][] = levels.map(n => [n, casos.filter(c => c.ri
 <main class="frame">
   <section class="intro">
     <Huella />
-    <h1>brechas.uy<span>Registro público de brechas de datos e incidentes de ciberseguridad en Uruguay</span></h1>
+    <h1>brechasuy.com<span>Registro público de brechas de datos e incidentes de ciberseguridad en Uruguay</span></h1>
     <p class="credito-uy">Versión uruguaya de <a href="https://brechas.es/">brechas.es</a>, de <a href="https://github.com/midudev">midudev</a></p>
     <a class="manifest" href="#manifiesto">Leer el manifiesto <Icon name="arrow" size={17} /></a>
   </section>
@@ -114,7 +115,7 @@ const porRiesgo: [string, number][] = levels.map(n => [n, casos.filter(c => c.ri
   </section>
 </main>
 <footer><div class="wrap">
-  <a href="#" class="brand"><Huella width={32} height={34} />brechas.uy</a>
+  <a href="#" class="brand"><Huella width={32} height={34} />brechasuy.com</a>
   <nav aria-label="Pie de página"><a href="#registro">Registro</a><a href="#guias">Guías</a><a href="#mis-empresas">Mis empresas</a><a href="#criterios">Criterios y privacidad</a><a href="#avisar">Dónde avisar</a></nav>
   <p class="note">
     Adaptación independiente de <Externo href="https://brechas.es/">brechas.es</Externo>,
