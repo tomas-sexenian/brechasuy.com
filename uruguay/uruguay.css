@@ -52,6 +52,11 @@ button {
 .barras .nivel3 progress {
   --barra: #4f9160;
 }
+.kind {
+  color: #305676;
+  font-weight: 500;
+  font-size: 0.9em;
+}
 .pending {
   color: #735300;
   font-size: 0.9em;
@@ -241,6 +246,21 @@ kbd {
   flex-wrap: wrap;
   padding: 20px 0;
   font-size: 14px;
+}
+@media (min-width: 901px) {
+  #filters {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  #filters label {
+    min-width: 0;
+  }
+  #filters select {
+    width: 100%;
+  }
+  #filters label:has(input) {
+    line-height: 1.4;
+  }
 }
 #filters label {
   display: grid;

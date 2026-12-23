@@ -1,5 +1,18 @@
 import { casos } from './casos'
-import { unique, levels, rank, byDate, byRisk, year, years, entities, caseLink, buscar } from './datos'
+import {
+  tipos,
+  tipo,
+  unique,
+  levels,
+  rank,
+  byDate,
+  byRisk,
+  year,
+  years,
+  entities,
+  caseLink,
+  buscar,
+} from './datos'
 
 const $ = (selector) => document.querySelector(selector)
 const months = 'ene feb mar abr may jun jul ago set oct nov dic'.split(' ')
@@ -22,7 +35,12 @@ function organization(c, group = false) {
 function risk(c) {
   return `<span class="risk level${rank(c)}">${c.riesgo}</span>`
 }
-const status = (c) => (c.pendiente ? '<span class="pending">Exposición sin confirmar</span> · ' : '')
+const status = (c) =>
+  c.pendiente
+    ? '<span class="pending">Exposición sin confirmar</span> · '
+    : c.tipo
+      ? '<span class="kind">' + tipo(c) + '</span> · '
+      : ''
 const decision = (c) => [c.sancion, c.medida].filter(Boolean).join('. ')
 const meta = (c) => `<div class="meta">${risk(c)}${date(c)}</div>`
 let grouped = false,
@@ -32,6 +50,7 @@ let grouped = false,
 const filters = $('#filters'),
   query = $('#query')
 for (const [id, values] of [
+  ['tipo', tipos],
   ['year', years],
   ['sector', sectors],
   ['risk', levels],
@@ -40,12 +59,13 @@ for (const [id, values] of [
 }
 function render() {
   const term = query.value.trim()
-  const selected = [$('#year').value, $('#risk').value, $('#sector').value]
+  const selected = [$('#year').value, $('#risk').value, $('#sector').value, $('#tipo').value]
   const repeated = $('#repeat').checked
   const confirmed = $('#confirmed').checked
   const results = buscar(term).filter(
     (c) =>
       (!confirmed || !c.pendiente) &&
+      (!selected[3] || tipo(c) === selected[3]) &&
       (!selected[0] || year(c) === selected[0]) &&
       (!selected[1] || c.riesgo === selected[1]) &&
       (!selected[2] || c.sector === selected[2]) &&
@@ -57,7 +77,7 @@ function render() {
   $('#orgs span').textContent = names.length
   $('#cases').setAttribute('aria-pressed', !grouped)
   $('#orgs').setAttribute('aria-pressed', grouped)
-  $('#column').textContent = grouped ? 'Sector y casos encontrados' : 'Datos afectados'
+  $('#column').textContent = grouped ? 'Sector y casos encontrados' : 'Qué pasó'
   for (const key of ['date', 'risk']) {
     const button = $('#' + key + 'Order')
     button.classList.toggle('active', sort === key)
@@ -89,7 +109,7 @@ function render() {
   })
   const tags = selected.filter(Boolean)
   if (confirmed) tags.push('Sin casos pendientes')
-  if (repeated) tags.push('Más de una brecha')
+  if (repeated) tags.push('Más de un caso')
   if (term) tags.push('Búsqueda activa')
   $('#applied').hidden = !tags.length
   $('#applied span').textContent = tags.join(' · ')
@@ -102,11 +122,13 @@ function render() {
           `<a class="row grid" href="${grouped ? orgLink(c.entidad) : caseLink(c)}">${date(c)}${organization(c, grouped)}<span class="data">${grouped ? '' : status(c)}${c.datos}</span>${risk(c)}</a>`,
       )
       .join('') ||
-    '<p class="empty">No hay coincidencias. Probá con otro nombre o cambiá los filtros.</p>'
+    (grouped && results.length
+      ? '<p class="empty">Estos casos no se atribuyen a una organización. Abrí la pestaña Casos para verlos.</p>'
+      : '<p class="empty">No hay coincidencias. Probá con otro nombre o cambiá los filtros.</p>')
   $('#more').hidden = tags.length > 0 || rows.length <= 10
   $('#more').textContent = expanded
     ? 'Ver menos'
-    : 'Ver las ' + rows.length + (grouped ? ' organizaciones' : ' brechas')
+    : (grouped ? 'Ver las ' : 'Ver los ') + rows.length + (grouped ? ' organizaciones' : ' casos')
   $('.headings>span').textContent = grouped ? 'Organización' : 'Organización o caso'
 }
 function toggleFilters(open) {
@@ -159,6 +181,14 @@ for (const key of ['date', 'risk'])
 render()
 
 const guides = {
+  servicio: [
+    'Servicio interrumpido o sitio alterado',
+    'Consultá los avisos oficiales de la organización por otro canal. Si una operación quedó pendiente, comprobá su estado antes de repetirla. Si ves mensajes extraños en la página, evitá ingresar datos.',
+  ],
+  fraude: [
+    'Mensaje, llamada o anuncio sospechoso',
+    'Contactá a la organización por un canal que ya conozcas. Evitá los enlaces del mensaje. Si compartiste una clave, cambiala desde el sitio oficial. Si diste datos de pago, llamá a tu banco.',
+  ],
   identidad: [
     'Cédula, pasaporte o huella',
     'Consultá a la organización qué datos tuyos quedaron expuestos. Si te llega un pedido para validar tu identidad, contactá a la entidad por su canal oficial. No mandes una foto de la cédula por respuesta.',
@@ -264,16 +294,18 @@ function route(hash) {
   const id = Object.keys(guides).find((k) => hash === '#guia-' + k)
   if (id) {
     const source =
-      id === 'clave'
-        ? external(
-            'Agesic · Uso seguro de contraseñas',
-            'https://www.gub.uy/agencia-gobierno-electronico-sociedad-informacion-conocimiento/comunicacion/publicaciones/uso-seguro-contrasenas',
-          )
-        : id === 'banco'
-          ? external('Banco Central del Uruguay', bank)
-          : ['salud', 'privacidad'].includes(id)
-            ? external('Formularios de la URCDP', forms)
-            : external('Ministerio del Interior', fraud)
+      id === 'servicio'
+        ? external('CERTuy', cert)
+        : id === 'clave'
+          ? external(
+              'Agesic · Uso seguro de contraseñas',
+              'https://www.gub.uy/agencia-gobierno-electronico-sociedad-informacion-conocimiento/comunicacion/publicaciones/uso-seguro-contrasenas',
+            )
+          : id === 'banco'
+            ? external('Banco Central del Uruguay', bank)
+            : ['salud', 'privacidad'].includes(id)
+              ? external('Formularios de la URCDP', forms)
+              : external('Ministerio del Interior', fraud)
     return page(
       guides[id][0],
       '<p>' +
@@ -300,7 +332,7 @@ function route(hash) {
       return page(
         'Por qué existe brechas.uy',
         `
-      <p>Si una organización que usás anuncia una filtración, lo primero que querés saber es qué datos podrían ser tuyos y qué podés hacer.</p>
+      <p>Si una organización que usás anuncia un incidente, querés saber qué pasó, si tus datos están en riesgo y qué podés hacer.</p>
       <p>Reunimos en un solo lugar los avisos de empresas, organismos y medios de Uruguay. Cada ficha enlaza las fuentes para que puedas leerlas y ver qué se confirmó.</p>
       <p>Es un registro ciudadano independiente. No publicamos bases filtradas ni buscamos personas por cédula o correo.</p>
       ${entry('#criterios', 'Criterios y privacidad')}`,
@@ -309,12 +341,13 @@ function route(hash) {
       return page(
         'Criterios y privacidad',
         `
-      <p>Incluimos incidentes que afectan o podrían afectar a personas en Uruguay. Trabajamos con comunicados, resoluciones y notas de prensa. Revisamos los casos a mano y aclaramos qué falta confirmar.</p>
+      <p>Incluimos incidentes y campañas con impacto u objetivos documentados en Uruguay. Usamos comunicados, resoluciones, informes y prensa. Las conversaciones en foros sirven para encontrar pistas. No alcanzan por sí solas para publicar un caso.</p>
+      <p>En "Exposición de datos" agrupamos las divulgaciones y accesos a datos personales, incluidos los avisos pendientes. En "Incidente informático" figuran ataques o intentos sin una filtración personal acreditada. La categoría "Suplantación" reúne campañas que usan el nombre de una institución, sin atribuirle una brecha.</p>
       <p>Marcamos "Exposición sin confirmar" cuando hay un aviso o un incidente, pero las fuentes no permiten asegurar que alguien haya visto o copiado datos personales. Podés ocultar esos casos con los filtros.</p>
-      <p>La fecha es la de la primera fuente de la ficha. Puede ser posterior al hecho. Contamos cada caso una vez. Si no hay una entidad identificada, el caso queda fuera de la lista de organizaciones. En esa lista mostramos la fecha más reciente y el mayor riesgo entre los resultados.</p>
+      <p>La fecha es la de la primera fuente de la ficha. Puede ser posterior al hecho. Agrupamos los avisos repetidos sobre la misma campaña. Cuando una divulgación afecta a varias organizaciones, puede haber una ficha por organización. El total cuenta fichas, no ataques independientes. El registro es parcial y no equivale al total del CERTuy. Los casos sin origen identificado y las suplantaciones externas quedan fuera de la lista de organizaciones. En esa lista mostramos la fecha más reciente y el mayor riesgo entre los resultados.</p>
       <h3>Riesgo para las personas</h3>
       <p>Es una estimación propia del posible daño si los datos se exponen. No indica la probabilidad de que haya ocurrido ni atribuye responsabilidad legal.</p>
-      <p><b>Muy alto.</b> Datos médicos o biométricos.<br><b>Alto.</b> Documentos de identidad, claves, datos financieros o expedientes de menores.<br><b>Medio.</b> Datos de contacto, fotos, fechas de nacimiento, datos laborales o perfiles educativos.<br><b>Bajo.</b> Solo direcciones de correo.<br><b>Sin evaluar.</b> Falta información para estimarlo.</p>
+      <p><b>Muy alto.</b> Datos médicos o biométricos.<br><b>Alto.</b> Documentos de identidad, claves, datos financieros o expedientes de menores.<br><b>Medio.</b> Datos de contacto, fotos, fechas de nacimiento, datos laborales o perfiles educativos.<br><b>Bajo.</b> Solo direcciones de correo.<br><b>Sin evaluar.</b> No se conoce el alcance o no hay datos personales que evaluar.</p>
       <h3>Privacidad</h3><p>El buscador funciona en tu dispositivo. Solo guardamos las organizaciones que marcás en este navegador. Para quitarlas, desmarcalas en <a href="#mis-empresas">Mis empresas</a>. No usamos cookies ni analítica. Las fuentes externas tienen sus propias políticas.</p>`,
       )
     case '#sanciones':
@@ -422,6 +455,7 @@ renderPeriod()
 function download(format) {
   const columns = [
     'fecha',
+    'tipo',
     'nombre',
     'entidad',
     'sector',
@@ -434,7 +468,7 @@ function download(format) {
     'fuentes',
   ]
   const quote = (value) => '"' + String(value ?? '').replaceAll('"', '""') + '"'
-  const records = casos.map((c) => ({ ...c, pendiente: Boolean(c.pendiente) }))
+  const records = casos.map((c) => ({ ...c, tipo: tipo(c), pendiente: Boolean(c.pendiente) }))
   const csv = [
     columns.join(','),
     ...records.map((c) =>

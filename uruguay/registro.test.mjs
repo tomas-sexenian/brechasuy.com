@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { buscar, levels, featured, byDate } from './datos.js'
+import { buscar, levels, featured, byDate, tipo, tipos } from './datos.js'
 import { casos } from './casos.js'
 
 test('busca por palabras sin tildes y excluye datos descartados en el relato', () => {
@@ -30,6 +30,24 @@ test('destaca los casos graves más recientes sin incluir exposiciones pendiente
       .sort(byDate)
       .slice(0, 4),
   )
+})
+
+test('distingue las campañas de los incidentes y las exposiciones', () => {
+  assert.ok(buscar('phishing').some((c) => tipo(c) === 'Suplantación'))
+  assert.ok(buscar('incidente midinero').some((c) => c.id === 'midinero'))
+  assert.ok(buscar('filtración TuID').some((c) => c.id === 'tuid' && !c.pendiente))
+  for (const c of casos) {
+    assert.ok(tipos.includes(tipo(c)))
+    if (c.pendiente) assert.equal(tipo(c), 'Exposición de datos')
+    if (tipo(c) === 'Suplantación') assert.equal(c.entidad, null)
+  }
+})
+
+test('encuentra cada ficha por su nombre y resumen aunque contengan sinónimos', () => {
+  for (const c of casos) {
+    assert.ok(buscar(c.nombre).includes(c), c.nombre)
+    assert.ok(buscar(c.datos).includes(c), c.datos)
+  }
 })
 
 test('cada ficha tiene un enlace único, fecha, nivel de riesgo y fuente pública', () => {
