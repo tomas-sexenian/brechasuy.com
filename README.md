@@ -1,4 +1,4 @@
-# brechas.uy
+# [brechas.uy](https://tomas-sexenian.github.io/brechas.uy/)
 
 Registro de brechas de datos, incidentes de ciberseguridad y suplantaciones en Uruguay.
 
@@ -31,6 +31,8 @@ Abrí la dirección que indica Astro. Para verificar los tipos, compilar y ejecu
 
 ## Cómo actualizarlo
 
+Para revisar novedades a pedido, usá `$actualizar-brechas-uy` desde el proyecto. La [rutina](.agents/skills/actualizar-brechas-uy/SKILL.md) verifica fuentes y actualiza la copia local. La publicación es un paso aparte.
+
 - Las fichas están en [uruguay/casos.js](uruguay/casos.js). Usá un identificador único por caso. Si aparece información nueva, actualizá la ficha existente y agregá la fuente. Mantené el mismo nombre de entidad para agrupar sus casos.
 - Para una exposición de datos personales, omití `tipo`. Para los otros casos, usá `tipo: 'Incidente informático'` o `tipo: 'Suplantación'`. En una suplantación externa, dejá `entidad: null` para que no se atribuya la intrusión a la organización imitada.
 - Usá `pendiente: true` si hay un aviso de una posible exposición de datos personales que las fuentes todavía no confirman. Si el único dato incierto es el origen de la información, dejá `entidad: null` y explicalo en el texto. No cuentes una nueva publicación de los mismos datos como otro incidente.
@@ -40,3 +42,9 @@ Abrí la dirección que indica Astro. Para verificar los tipos, compilar y ejecu
 La configuración [astro.uy.config.mjs](astro.uy.config.mjs) genera un sitio estático en `dist/`. La edición uruguaya usa componentes, estilos, tipografías y funciones de búsqueda del original. Las páginas españolas y los servicios de Cloudflare del proyecto original quedan fuera de la compilación. No necesitás credenciales ni una base de datos.
 
 Los íconos de las organizaciones se usan para identificarlas y pertenecen a sus titulares. Inter y Source Serif se distribuyen bajo la [licencia OFL](src/fonts/OFL.txt).
+
+## Publicación en GitHub Pages
+
+La web se sirve desde la raíz de la rama `gh-pages`. Los cambios de `main` no se publican automáticamente.
+
+Para preparar una publicación, ejecutá `bun run build:ci` y después `bun run build --site https://tomas-sexenian.github.io --base /brechas.uy`. Publicá el contenido de `dist/` en la raíz de `gh-pages` con un archivo vacío `.nojekyll` para conservar los recursos de `_astro/`. La ruta base corresponde al nombre del repositorio.

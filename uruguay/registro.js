@@ -348,7 +348,8 @@ function route(hash) {
       <h3>Riesgo para las personas</h3>
       <p>Es una estimación propia del posible daño si los datos se exponen. No indica la probabilidad de que haya ocurrido ni atribuye responsabilidad legal.</p>
       <p><b>Muy alto.</b> Datos médicos o biométricos.<br><b>Alto.</b> Documentos de identidad, claves, datos financieros o expedientes de menores.<br><b>Medio.</b> Datos de contacto, fotos, fechas de nacimiento, datos laborales o perfiles educativos.<br><b>Bajo.</b> Solo direcciones de correo.<br><b>Sin evaluar.</b> No se conoce el alcance o no hay datos personales que evaluar.</p>
-      <h3>Privacidad</h3><p>El buscador funciona en tu dispositivo. Solo guardamos las organizaciones que marcás en este navegador. Para quitarlas, desmarcalas en <a href="#mis-empresas">Mis empresas</a>. No usamos cookies ni analítica. Las fuentes externas tienen sus propias políticas.</p>`,
+      <h3>Privacidad</h3><p>El buscador funciona en tu dispositivo. Solo guardamos las organizaciones que marcás en este navegador. Para quitarlas, desmarcalas en <a href="#mis-empresas">Mis empresas</a>. No usamos cookies ni analítica.</p>
+      <p>Cuando visitás la versión pública, <a href="https://docs.github.com/es/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener">GitHub Pages</a> registra tu dirección IP por seguridad. Las fuentes externas tienen sus propias políticas.</p>`,
       )
     case '#sanciones':
       return page(
