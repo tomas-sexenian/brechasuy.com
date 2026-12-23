@@ -1,0 +1,6 @@
+interface:
+  display_name: "Actualizar brechasuy.com"
+  short_description: "Busca y verifica novedades para brechasuy.com"
+  default_prompt: "Usá $actualizar-brechasuy-com para revisar las fuentes, actualizar el registro local y comprobar los cambios."
+policy:
+  allow_implicit_invocation: false

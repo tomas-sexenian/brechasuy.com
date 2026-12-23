@@ -1,16 +1,16 @@
 ---
-name: actualizar-brechas-uy
-description: Revisa fuentes públicas de Uruguay, contrasta novedades con las fichas existentes y actualiza y prueba la edición local de brechas.uy cuando el usuario lo pide.
+name: actualizar-brechasuy-com
+description: Revisa fuentes públicas de Uruguay, contrasta novedades con las fichas existentes y actualiza y prueba la edición local de brechasuy.com cuando el usuario lo pide.
 ---
 
-# Actualizar brechas.uy
+# Actualizar brechasuy.com
 
 Ejecutá una revisión manual completa. Dejá la página local al día. No programes tareas ni hagas push o despliegues salvo que el usuario lo pida expresamente en esa ejecución.
 
 ## Retomar la última revisión
 
-- Trabajá en el proyecto brechas.uy. Leé las secciones de criterios y actualización de `README.md`. Revisá el estado de Git y conservá las actualizaciones locales de ejecuciones anteriores, incluso si todavía no llegaron al remoto. Si usás otro árbol de trabajo, incluí esas fichas en la comparación y en el resultado.
-- Desde la raíz, ejecutá `node .agents/skills/actualizar-brechas-uy/scripts/estado.mjs`. El informe toma la fecha de revisión de la portada, retrocede siete días para captar publicaciones tardías y llega hasta hoy en Uruguay. Si pasaron meses, cubrí todo el intervalo en tramos.
+- Trabajá en el repositorio `tomas-sexenian/brechasuy.com`. Leé las secciones de criterios y actualización de `README.md`. Revisá el estado de Git y conservá las actualizaciones locales de ejecuciones anteriores, incluso si todavía no llegaron al remoto. Si usás otro árbol de trabajo, incluí esas fichas en la comparación y en el resultado.
+- Desde la raíz, ejecutá `node .agents/skills/actualizar-brechasuy-com/scripts/estado.mjs`. El informe toma la fecha de revisión de la portada, retrocede siete días para captar publicaciones tardías y llega hasta hoy en Uruguay. Si pasaron meses, cubrí todo el intervalo en tramos.
 - Buscá novedades sobre cada pendiente y sobre los casos recientes, incluidos cambios de alcance, desmentidos, resoluciones y restablecimientos. Abrí las fichas por su ID en `uruguay/casos.js` para leer sus fuentes. Investigá también antecedentes más antiguos si aparecen pistas nuevas.
 
 ## Investigar en paralelo

@@ -229,13 +229,12 @@ const external = (label, url) =>
 const guideLink = (id) => entry('#guia-' + id, guides[id][0])
 $('#guideLinks').innerHTML = Object.keys(guides).map(guideLink).join('')
 const dialog = $('dialog')
-const key = 'brechas.uy:entidades'
+const key = 'brechasuy.com:entidades'
 let saved = new Set(),
   canSave = true
 try {
-  saved = new Set(
-    JSON.parse(localStorage.getItem(key) || '[]').filter((name) => entities.includes(name)),
-  )
+  const selection = localStorage.getItem(key) ?? localStorage.getItem('brechas.uy:entidades')
+  saved = new Set(JSON.parse(selection ?? '[]').filter((name) => entities.includes(name)))
 } catch {
   canSave = false
 }

@@ -2,7 +2,7 @@
 
 Registro de brechas de datos, incidentes de ciberseguridad y suplantaciones en Uruguay.
 
-Este proyecto es un **fork de [midudev/brechas.es](https://github.com/midudev/brechas.es)**. La idea, el diseño y el código original de [brechas.es](https://brechas.es/) son de [Miguel Ángel Durán (midudev)](https://github.com/midudev). La versión uruguaya es independiente. Conserva el historial del proyecto y su [licencia MIT](LICENSE).
+[El repositorio de Uruguay](https://github.com/tomas-sexenian/brechasuy.com) es un **fork de [midudev/brechas.es](https://github.com/midudev/brechas.es)**. La idea, el diseño y el código original de [brechas.es](https://brechas.es/) son de [Miguel Ángel Durán (midudev)](https://github.com/midudev). La versión uruguaya es independiente. Conserva el historial del proyecto y su [licencia MIT](LICENSE).
 
 ## Qué incluye
 
@@ -31,7 +31,7 @@ Abrí la dirección que indica Astro. Para verificar los tipos, compilar y ejecu
 
 ## Cómo actualizarlo
 
-Para revisar novedades a pedido, usá `$actualizar-brechas-uy` desde el proyecto. La [rutina](.agents/skills/actualizar-brechas-uy/SKILL.md) verifica fuentes y actualiza la copia local. La publicación es un paso aparte.
+Para revisar novedades a pedido, usá `$actualizar-brechasuy-com` desde el proyecto. La [rutina](.agents/skills/actualizar-brechasuy-com/SKILL.md) verifica fuentes y actualiza la copia local. La publicación es un paso aparte.
 
 - Las fichas están en [uruguay/casos.js](uruguay/casos.js). Usá un identificador único por caso. Si aparece información nueva, actualizá la ficha existente y agregá la fuente. Mantené el mismo nombre de entidad para agrupar sus casos.
 - Para una exposición de datos personales, omití `tipo`. Para los otros casos, usá `tipo: 'Incidente informático'` o `tipo: 'Suplantación'`. En una suplantación externa, dejá `entidad: null` para que no se atribuya la intrusión a la organización imitada.
