@@ -1,23 +1,15 @@
 {
-  "name": "brechas-es",
+  "name": "brechas-uy",
   "type": "module",
   "private": true,
   "packageManager": "bun@1.5.0",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "check": "astro check",
-    "deploy": "cf deploy",
-    "datos": "node scripts/datos.mjs",
-    "avisos": "node scripts/avisos.mjs",
-    "correo": "node scripts/correo.mjs",
-    "informes": "node scripts/informes.mjs",
-    "muestra": "node scripts/muestra.mjs",
-    "verificar": "node scripts/verificar.mjs",
-    "e2e": "bun test --isolate",
-    "build:ci": "bun run verificar && bun run check && cf build",
-    "deploy:ci": "cf deploy --prebuilt"
+    "dev": "astro dev --config astro.uy.config.mjs",
+    "build": "astro build --config astro.uy.config.mjs",
+    "preview": "astro preview --config astro.uy.config.mjs",
+    "check": "astro check --config astro.uy.config.mjs",
+    "build:ci": "bun run check && bun run build && bun run test",
+    "test": "node --test uruguay/registro.test.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "15.0.0",

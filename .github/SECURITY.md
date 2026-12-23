@@ -1,5 +1,7 @@
-# Avisos confidenciales
+# Avisos de seguridad
 
-Si conoces una brecha que todavía no se ha hecho pública o has encontrado un problema de seguridad en esta web, usa el [formulario cifrado](https://brechas.es/avisar/).
+No publiques datos personales, contraseñas, archivos filtrados ni información confidencial en este repositorio.
 
-Evita abrir una incidencia pública con información sensible. Describe el problema sin incluir datos personales, contraseñas, archivos ni muestras de información filtrada. El formulario no solicita datos de contacto y no permite responder al remitente.
+Si querés denunciar el uso de tus datos en Uruguay, consultá el [trámite ante la URCDP](https://www.gub.uy/tramites/denuncias-unidad-reguladora-control-datos-personales-urcdp). Para reportar un incidente de una organización, consultá los [canales del CERTuy](https://www.gub.uy/centro-nacional-respuesta-incidentes-seguridad-informatica/comunicacion/publicaciones/reportar-incidente).
+
+Esta versión no recibe avisos privados. El formulario del proyecto original corresponde a España.

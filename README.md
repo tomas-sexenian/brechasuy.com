@@ -1,39 +1,32 @@
-[![Portada de brechas.es con las últimas brechas del registro y la gráfica de notificaciones mensuales](.github/portada.png)](https://brechas.es)
+# brechas.uy
 
-# brechas.es
+Registro de brechas de seguridad y exposición de datos personales en Uruguay.
 
-Registro público de brechas de seguridad y exposición de datos personales en España. Cada ficha recoge la empresa, la fecha, los datos afectados, el nivel de riesgo y las fuentes públicas del caso.
-
-[Web](https://brechas.es) · [Manifiesto](https://brechas.es/manifiesto/) · [Avisar en privado](https://brechas.es/avisar/)
+Este proyecto es un **fork de [midudev/brechas.es](https://github.com/midudev/brechas.es)**. La idea, el diseño y el código original de [brechas.es](https://brechas.es/) son de [Miguel Ángel Durán (midudev)](https://github.com/midudev). La versión uruguaya es independiente. Conserva el historial del proyecto y su [licencia MIT](LICENSE).
 
 ## Qué incluye
 
-- **Registro:** brechas y empresas con buscador y filtros por año y riesgo. Los [criterios](https://brechas.es/criterios/) explican cómo se verifican los casos.
-- **Estadísticas:** los informes mensuales de la Agencia Española de Protección de Datos (AEPD), con descarga en CSV y JSON.
-- **Avisos privados:** un formulario que cifra el mensaje en el navegador y funciona sin nombre ni correo.
+Podés buscar una empresa, un organismo o un tipo de dato, filtrar por año, riesgo y sector, y abrir las fuentes de cada caso. La lista de organizaciones que marcás se guarda en tu navegador.
 
-## MCP
+El registro es parcial y se actualiza a mano. La fecha de cada ficha corresponde a la publicación citada. El riesgo es una estimación del posible daño para las personas. Las [estadísticas del CERTuy](https://www.gub.uy/centro-nacional-respuesta-incidentes-seguridad-informatica/datos-y-estadisticas/estadisticas/estadisticas-incidentes-seguridad-informacion-2025) se muestran por separado porque también incluyen incidentes sin exposición de datos personales.
 
-La herramienta `search_breaches` permite consultar el registro público de brechas.es. Busca por empresa u organismo, fecha del aviso, nivel de riesgo o datos afectados y devuelve las fichas con sus fuentes.
+## Cómo probarlo
 
-### Codex
+Usá Node.js 26 y Bun. Desde la raíz del repositorio, ejecutá lo siguiente.
 
-```bash
-codex mcp add brechas-es --url https://brechas.es/mcp
+```sh
+bun install --frozen-lockfile
+bun run dev
 ```
 
-### Claude Code
+Abrí la dirección que indica Astro. Para verificar los tipos, compilar y ejecutar las pruebas, usá `bun run build:ci`. Con `bun run preview` podés revisar la versión compilada.
 
-```bash
-claude mcp add --transport http brechas-es https://brechas.es/mcp
-```
+## Cómo actualizarlo
 
-## Colaborar
+- Las fichas están en [uruguay/casos.js](uruguay/casos.js). Usá un identificador único por caso. Si aparece información nueva, actualizá la ficha existente y agregá la fuente. Mantené el mismo nombre de entidad para agrupar sus casos.
+- En el campo `busqueda` incluí sinónimos y datos que la fuente identifica como expuestos o posiblemente expuestos. No incluyas datos que la fuente descarta.
+- Actualizá la fecha de revisión en [la portada](uruguay/pages/index.astro). Verificá que la ficha aparezca en el buscador y que sus enlaces abran las fuentes correctas.
 
-Puedes abrir una propuesta de cambio con una corrección, una mejora o un incidente **ya público**. Incluye la fuente. Las incidencias y las propuestas de cambio de GitHub son públicas. Para información confidencial consulta [SECURITY.md](.github/SECURITY.md).
+La configuración [astro.uy.config.mjs](astro.uy.config.mjs) genera un sitio estático en `dist/`. La edición uruguaya usa componentes, estilos, tipografías y funciones de búsqueda del original. Las páginas españolas y los servicios de Cloudflare del proyecto original quedan fuera de la compilación. No necesitás credenciales ni una base de datos.
 
-Para instalar el proyecto, añadir un incidente o actualizar las estadísticas, sigue [DEVELOPMENT.md](DEVELOPMENT.md).
-
-## Licencia
-
-El código se distribuye bajo la [licencia MIT](LICENSE). Los nombres y logotipos de las empresas pertenecen a sus titulares y se utilizan para identificar las fichas del registro. Los iconos que requieren atribución figuran en [public/logos/LICENSE.md](public/logos/LICENSE.md).
+Los íconos de las organizaciones se usan para identificarlas y pertenecen a sus titulares. Inter y Source Serif se distribuyen bajo la [licencia OFL](src/fonts/OFL.txt).

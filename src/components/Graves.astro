@@ -6,19 +6,27 @@ import Riesgo from './Riesgo.astro'
 import { fecha, graves, slug, type Resumen } from '../data/registro'
 
 interface Props {
-  brechas: Resumen[]
+  brechas: (Pick<Resumen, 'empresa' | 'nombre' | 'fecha' | 'riesgo' | 'resumen' | 'revisar'> & {
+    enlace?: string
+    icono?: string
+  })[]
+  titulo?: string
 }
-const { brechas } = Astro.props
+const { brechas, titulo } = Astro.props
 ---
 
 {brechas.length > 0 && (
   <section class="graves" aria-labelledby="graves">
-    <h2 id="graves">Las más graves de los últimos {graves.dias} días</h2>
+    <h2 id="graves">{titulo ?? `Las más graves de los últimos ${graves.dias} días`}</h2>
     <div class="tira">
       {brechas.map((b) => (
-        <a class="grave" href={'/brecha/' + slug(b) + '/'}>
+        <a class="grave" href={b.enlace ?? '/brecha/' + slug(b) + '/'}>
           <strong>
-            <Logo id={b.empresa} size={24} fetchpriority="low" />
+            {b.icono ? (
+              <img src={b.icono} width="24" height="24" alt="" />
+            ) : (
+              <Logo id={b.empresa} size={24} fetchpriority="low" />
+            )}
             <span>
               {b.nombre}{' '}
               <Etiquetas porConfirmar={!!b.revisar} iconos sprite />

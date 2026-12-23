@@ -1,3 +1,5 @@
+> Esta guía corresponde al proyecto original de España. Para trabajar en la versión uruguaya, seguí los pasos del [README](README.md).
+
 # Desarrollo de brechas.es
 
 La web está hecha con Astro y se ejecuta en un Worker de Cloudflare. Las fichas se leen de una base de datos D1. El formulario cifra el texto en el navegador y lo entrega al Worker.
