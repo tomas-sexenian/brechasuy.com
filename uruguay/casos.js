@@ -5,11 +5,11 @@ export const casos = [
     nombre: 'MiDinero',
     entidad: 'MiDinero',
     sector: 'Pagos',
-    datos: 'Interrupciones en la aplicación y la web',
-    riesgo: 'Sin evaluar',
-    guias: ['servicio'],
+    datos: 'Posible acceso a saldos y cuentas de respaldo',
+    riesgo: 'Alto',
+    guias: ['banco', 'servicio'],
     texto:
-      'MiDinero informó al Banco Central que sus sistemas estaban afectados desde el 20 de diciembre. El ciberataque interrumpió el acceso a la aplicación, la web y las transferencias. Según la empresa, los saldos quedaron intactos y siguieron funcionando los pagos con tarjeta, los retiros, las consultas y las recargas en cajeros. En la mañana del 23 de diciembre la aplicación seguía fuera de servicio. No se confirmó una filtración de datos personales.',
+      'MiDinero informó al Banco Central que el ciberataque afectó la aplicación, la web y las transferencias desde el 20 de diciembre. El 23 de diciembre, El Observador informó que los intrusos podrían haber visto los saldos de los usuarios y las cuentas que respaldaban esos fondos. MiDinero aseguró que los saldos quedaron intactos y que seguían disponibles los pagos con tarjeta, los retiros, las consultas y las recargas en cajeros. La empresa no confirmó la exposición de datos personales.',
     fuentes: [
       [
         'El Observador',
@@ -31,9 +31,17 @@ export const casos = [
         'RO Contenidos · 23 de diciembre',
         'https://www.ro.com.uy/2026/12/23/midinero-confirmo-que-fue-victima-de-un-ciberataque-y-aseguro-que-los-saldos-de-las-cuentas-no-fueron-afectados/',
       ],
+      [
+        'El Observador · Posible acceso a saldos',
+        'https://www.elobservador.com.uy/ciencia-y-tecnologia/como-fue-el-ciberataque-que-golpeo-midinero-n6068113',
+      ],
+      [
+        'El País · Comunicado del 23 de diciembre',
+        'https://www.elpais.com.uy/negocios/noticias/midinero-vuelve-a-emitir-un-comunicado-sobre-el-ciberataque-pero-sigue-sin-decir-cuando-retoma-la-operativa',
+      ],
     ],
-    tipo: 'Incidente informático',
-    busqueda: 'caída transferencias ciberataque BCU Redpagos',
+    busqueda: 'incidente caída aplicación web transferencias ciberataque BCU Redpagos',
+    pendiente: true,
   },
   {
     id: 'fvet',
@@ -41,17 +49,20 @@ export const casos = [
     nombre: 'Udelar · Veterinaria',
     entidad: 'Udelar',
     sector: 'Educación',
-    datos: 'Datos de estudiantes y tutores de EVA',
-    riesgo: 'Sin evaluar',
-    guias: ['clave', 'privacidad'],
+    datos: 'Posible exposición de nombres, correos y accesos de EVA',
+    riesgo: 'Alto',
+    guias: ['clave', 'contacto'],
     texto:
-      'La Facultad de Veterinaria informó de ataques a su red y anunció que restablecería las contraseñas de EVA el 27 de noviembre. El Observador informó que el 21 de noviembre un tercero había dicho tener datos de estudiantes y tutores. La Facultad no confirmó que se filtraran ni que los hechos estuvieran relacionados.',
+      'Según El Observador, el 21 de noviembre de 2026 un tercero afirmó tener nombres, correos y datos de acceso de estudiantes y tutores de EVA. La Facultad de Veterinaria anunció que el 27 de noviembre restablecería todas las contraseñas de la plataforma por seguridad. La Facultad no confirmó la filtración ni vinculó el cambio de contraseñas con esa versión.',
     fuentes: [
       [
         'El Observador',
         'https://www.elobservador.com.uy/ciencia-y-tecnologia/asi-los-ciberdelincuentes-golpearon-al-estado-uruguayo-2026-y-uno-cayo-n6067570',
       ],
-      ['Facultad de Veterinaria', 'https://www.fvet.edu.uy/comunicado-ante-ciberataque/'],
+      [
+        'Facultad de Veterinaria · Aviso para usuarios de EVA',
+        'https://www.fvet.edu.uy/comunicado-para-usuarios-as-de-eva/',
+      ],
     ],
     busqueda: 'Universidad de la República FVET estudiantes tutores',
     pendiente: true,
@@ -76,6 +87,25 @@ export const casos = [
     icono: 'anep.ico',
     busqueda: 'Primaria Administración Nacional de Educación Pública',
     pendiente: true,
+  },
+  {
+    id: 'sgsp-maldonado',
+    fecha: '2026-12-11',
+    nombre: 'Interior · Policía de Maldonado',
+    entidad: 'Ministerio del Interior',
+    sector: 'Gobierno',
+    datos: 'Nombre y registros policiales',
+    riesgo: 'Alto',
+    guias: ['privacidad'],
+    texto:
+      'Un policía de Maldonado entregó a un abogado el nombre completo de una persona y detalles de intervenciones que figuraban en el sistema policial (SGSP), con fechas y unidades. En otra consulta le pasó información sobre un vehículo. La Suprema Corte de Justicia dejó firme la condena del policía por revelación de secreto.',
+    fuentes: [
+      [
+        'FM Gente',
+        'https://www.fmgente.com.uy/noticias/mantuvo-condena-contra-policia-maldonado-85140.html',
+      ],
+    ],
+    busqueda: 'SGSP Sistema de Gestión de Seguridad Pública vehículo',
   },
   {
     id: 'caranchos',
@@ -417,6 +447,21 @@ export const casos = [
     pendiente: true,
   },
   {
+    id: 'fvet-2025',
+    fecha: '2025-11-04',
+    nombre: 'Udelar · Veterinaria',
+    entidad: 'Udelar',
+    sector: 'Educación',
+    datos: 'Restricción de acceso a la red desde el exterior',
+    riesgo: 'Sin evaluar',
+    guias: ['servicio'],
+    texto:
+      'La Facultad de Veterinaria limitó temporalmente el uso de su red al territorio uruguayo tras detectar ataques desde el exterior. El aviso no menciona una filtración de datos personales.',
+    fuentes: [['Facultad de Veterinaria', 'https://www.fvet.edu.uy/comunicado-ante-ciberataque/']],
+    tipo: 'Incidente informático',
+    busqueda: 'Universidad de la República FVET',
+  },
+  {
     id: 'bhu',
     fecha: '2025-10-14',
     nombre: 'BHU',
@@ -570,6 +615,65 @@ export const casos = [
       ],
     ],
     pendiente: true,
+  },
+  {
+    id: 'colonizacion',
+    fecha: '2025-09-17',
+    nombre: 'Instituto Nacional de Colonización',
+    entidad: 'Instituto Nacional de Colonización',
+    sector: 'Gobierno',
+    datos: 'Sitio web fuera de servicio',
+    riesgo: 'Sin evaluar',
+    guias: ['servicio'],
+    texto:
+      'Un ataque dejó la web del instituto fuera de servicio durante al menos tres semanas. El organismo presentó una denuncia ante Fiscalía. Según fuentes del instituto citadas por Telenoche, el ataque habría afectado solo a la web, sin comprometer los datos almacenados.',
+    fuentes: [
+      [
+        'Telenoche',
+        'https://www.telenoche.com.uy/sociedad/sitio-web-colonizacion-sufrio-un-ciberataque-y-esta-caido-hace-tres-semanas-n5389742',
+      ],
+      [
+        'Montevideo Portal',
+        'https://www.montevideo.com.uy/Ciencia-y-Tecnologia/Un-hackeo-la-razon-por-la-que-la-web-del-INC-esta-caida-desde-hace-tres-semanas-uc936838',
+      ],
+    ],
+    tipo: 'Incidente informático',
+    busqueda: 'INC ciberataque',
+  },
+  {
+    id: 'opp',
+    fecha: '2025-08-26',
+    nombre: 'OPP',
+    entidad: 'OPP',
+    sector: 'Gobierno',
+    datos: 'Acceso sin autorización a archivos',
+    riesgo: 'Sin evaluar',
+    guias: ['servicio'],
+    texto:
+      'La Oficina de Planeamiento y Presupuesto confirmó que alguien accedió sin autorización a varias carpetas con archivos de la institución. La OPP y el CERTuy iniciaron una revisión. El comunicado no detalla qué contenían los archivos.',
+    fuentes: [['OPP', 'https://www.opp.gub.uy/es/noticias/comunicado-oficial']],
+    tipo: 'Incidente informático',
+    busqueda: 'Oficina de Planeamiento y Presupuesto',
+  },
+  {
+    id: 'diario-la-r',
+    fecha: '2025-08-06',
+    nombre: 'Diario La R',
+    entidad: 'Diario La R',
+    sector: 'Medios',
+    datos: 'Borrado del contenido del sitio web',
+    riesgo: 'Sin evaluar',
+    guias: ['servicio'],
+    texto:
+      'El diario informó que el ataque del 5 de agosto borró el contenido de su web y la dejó fuera de servicio durante seis horas y 25 minutos. El equipo recuperó las publicaciones. El comunicado no menciona una exposición de datos de suscriptores.',
+    fuentes: [
+      [
+        'Grupo R Multimedio',
+        'https://grupormultimedio.com/criminal-ciberataque-borro-al-diario-la-r-durante-6-horas-y-25-minutos-id169364/',
+      ],
+    ],
+    tipo: 'Incidente informático',
+    busqueda: 'Grupo R Multimedio ciberataque',
   },
   {
     id: 'mtss',
@@ -1292,6 +1396,26 @@ export const casos = [
     ],
   },
   {
+    id: 'tpcg',
+    fecha: '2024-11-01',
+    nombre: 'TPCG Financial Services',
+    entidad: 'TPCG Financial Services',
+    sector: 'Servicios financieros',
+    datos: 'Caída de los sistemas del agente de valores',
+    riesgo: 'Sin evaluar',
+    guias: ['servicio'],
+    texto:
+      'TPCG informó al Banco Central que el ciberataque del 18 de enero de 2024 dejó sus sistemas fuera de servicio y le impidió operar con normalidad. La resolución no informa de una filtración de datos personales.',
+    fuentes: [
+      [
+        'BCU · Resolución 504/2024 (PDF)',
+        'https://www.bcu.gub.uy/Servicios-Financieros-SSF/Resoluciones_SSF/RR-SSF-2024-504.pdf',
+      ],
+    ],
+    tipo: 'Incidente informático',
+    busqueda: 'ciberataque',
+  },
+  {
     id: 'casmu-sueldos',
     fecha: '2024-08-22',
     nombre: 'CASMU · Sueldos',
@@ -1364,6 +1488,29 @@ export const casos = [
       ],
     ],
     pendiente: true,
+  },
+  {
+    id: 'sippau',
+    fecha: '2024-06-10',
+    nombre: 'Fiscalía · SIPPAU',
+    entidad: 'Fiscalía General de la Nación',
+    sector: 'Gobierno',
+    datos: 'Divulgación de una captura de un expediente penal',
+    riesgo: 'Alto',
+    guias: ['privacidad'],
+    texto:
+      'Un programa de televisión difundió una captura de un expediente penal. Fiscalía identificó la cuenta que se usó indebidamente para consultarlo y en mayo de 2025 resolvió abrir un sumario. El titular de la cuenta denunció que alguien había usado su contraseña. Esa explicación no se confirmó.',
+    fuentes: [
+      [
+        'Telemundo',
+        'https://www.teledoce.com/telemundo/nacionales/raul-iglesias-denuncio-que-le-hackearon-su-contrasena-del-sistema-de-fiscalia-tras-constatar-busqueda-sobre-hijo-de-la-fiscal-del-caso-penades/',
+      ],
+      [
+        'Búsqueda · Sumario',
+        'https://www.busqueda.com.uy/informacion/fiscalia-resuelve-iniciar-un-sumario-al-fiscal-raul-iglesias-la-filtracion-un-documento-santo-y-sena-n5399836',
+      ],
+    ],
+    busqueda: 'Sistema de Información del Proceso Penal Acusatorio de Uruguay',
   },
   {
     id: 'concursa',
@@ -1653,6 +1800,29 @@ export const casos = [
     ],
   },
   {
+    id: 'sgsp-penades',
+    fecha: '2023-10-12',
+    nombre: 'Interior · Caso Penadés',
+    entidad: 'Ministerio del Interior',
+    sector: 'Gobierno',
+    datos: 'Acceso indebido a datos de una persona con identidad reservada',
+    riesgo: 'Alto',
+    guias: ['privacidad'],
+    texto:
+      'Dos policías consultaron registros del Ministerio del Interior para fines ajenos a su función. Según Búsqueda, accedieron a datos de una persona que había presentado una denuncia con identidad reservada. Una auditoría identificó las cuentas usadas y la Justicia condenó a ambos policías.',
+    fuentes: [
+      [
+        'Búsqueda · Consultas al sistema policial',
+        'https://www.busqueda.com.uy/secciones/caso-penades-expone-el-abuso-policial-sobre-el-sistema-de-datos-madre-en-seguridad-uc58618',
+      ],
+      [
+        'Búsqueda · Condenas',
+        'https://www.busqueda.com.uy/Secciones/A-la-espera-del-juicio-condenas-asociadas-a-su-caso-comprometen-la-defensa-de-Penades-uc59820',
+      ],
+    ],
+    busqueda: 'SGSP Sistema de Gestión de Seguridad Pública',
+  },
+  {
     id: 'aireuropa',
     fecha: '2023-10-11',
     nombre: 'Air Europa',
@@ -1900,6 +2070,46 @@ export const casos = [
     busqueda: 'Instituto del Niño y Adolescente del Uruguay menores',
   },
   {
+    id: 'runtuna',
+    fecha: '2022-08-30',
+    nombre: 'Runtuna',
+    entidad: 'Runtuna',
+    sector: 'Inmobiliarias',
+    datos: 'Cifrado de archivos contables y daños a respaldos',
+    riesgo: 'Sin evaluar',
+    guias: ['servicio'],
+    texto:
+      'Runtuna informó al Banco Central que el 15 de agosto un troyano cifró archivos del servidor de administración y contabilidad. También afectó parte de los respaldos. La empresa pidió una prórroga para presentar sus estados contables. La resolución no menciona una filtración.',
+    fuentes: [
+      [
+        'BCU · Resolución 554/2022 (PDF)',
+        'https://www.bcu.gub.uy/Servicios-Financieros-SSF/Resoluciones_SSF/RR-SSF-2022-554.pdf',
+      ],
+    ],
+    tipo: 'Incidente informático',
+    busqueda: 'troyano ciberataque',
+  },
+  {
+    id: 'migraciones-argentina',
+    fecha: '2022-04-10',
+    nombre: 'Migraciones de Argentina',
+    entidad: 'Migraciones de Argentina',
+    sector: 'Gobierno',
+    datos: 'Registros de ingreso de uruguayos no disponibles',
+    riesgo: 'Sin evaluar',
+    guias: ['servicio'],
+    texto:
+      'El intendente de Río Negro informó que, según Migraciones de Argentina, un ataque había dejado sin acceso a registros de ingresos anteriores de uruguayos. Esto y la falta de personal demoraron los cruces por el puente San Martín en Fray Bentos. No se precisó cuándo ocurrió el ataque ni se informó de una filtración.',
+    fuentes: [
+      [
+        'R2820',
+        'https://www.r2820.com/noticias/2022/04/10/58804-el-intendente-de-rio-negro-hablo-de-un-hackeo-y-justifico-las-demoras-en-la-frontera',
+      ],
+    ],
+    tipo: 'Incidente informático',
+    busqueda: 'Fray Bentos puente San Martín Río Negro',
+  },
+  {
     id: 'motociclo',
     fecha: '2021-11-25',
     nombre: 'Motociclo · Sancor Seguros',
@@ -1936,6 +2146,27 @@ export const casos = [
       ],
     ],
     medida: 'Proteger los datos de los solicitantes al publicar los expedientes',
+  },
+  {
+    id: 'ute-contrato',
+    fecha: '2021-10-27',
+    nombre: 'UTE · Contrato',
+    entidad: 'UTE',
+    sector: 'Servicios públicos',
+    datos: 'Contrato enviado a otra clienta',
+    riesgo: 'Sin evaluar',
+    guias: ['privacidad'],
+    texto:
+      'UTE reconoció que envió por correo electrónico un contrato con datos personales a otra clienta del mismo nombre. La destinataria avisó a la titular y le reenvió el documento. La resolución no detalla qué datos contenía.',
+    fuentes: [
+      [
+        'URCDP · Resolución 44/021',
+        'https://www.gub.uy/unidad-reguladora-control-datos-personales/institucional/normativa/resolucion-n-44021',
+      ],
+    ],
+    sancion: 'Observación',
+    medida:
+      'Evaluar el impacto sobre los datos personales y designar un delegado de protección de datos',
   },
   {
     id: 'pandora',
@@ -1975,6 +2206,30 @@ export const casos = [
     ],
     sancion: 'Observación',
     busqueda: 'Microfinanzas del Uruguay',
+  },
+  {
+    id: 'pedeciba',
+    fecha: '2021-06-09',
+    nombre: 'PEDECIBA',
+    entidad: 'PEDECIBA',
+    sector: 'Educación',
+    datos: 'Ataque al servidor del sitio web',
+    riesgo: 'Sin evaluar',
+    guias: ['servicio'],
+    texto:
+      'La Comisión Directiva del Programa de Desarrollo de las Ciencias Básicas informó de un ataque al servidor del sitio. En 2023 registró el reemplazo de una base de datos dañada por un ataque. Las actas no aclaran si se trata del mismo hecho ni mencionan una filtración de datos personales.',
+    fuentes: [
+      [
+        'PEDECIBA · Acta de junio de 2021 (PDF)',
+        'https://www.pedeciba.edu.uy/uploads/acta/CEN_DIR_ORD_20210609_003769.pdf#page=5',
+      ],
+      [
+        'PEDECIBA · Acta de marzo de 2023 (PDF)',
+        'https://www.pedeciba.edu.uy/uploads/acta/CEN_DIR_ORD_20230329_004509.pdf#page=5',
+      ],
+    ],
+    tipo: 'Incidente informático',
+    busqueda: 'Programa de Desarrollo de las Ciencias Básicas',
   },
   {
     id: 'ancel',
@@ -2112,6 +2367,26 @@ export const casos = [
     ],
     sancion: 'Multa de 12.001 UI',
     busqueda: 'nombres tarjetas de crédito números de juicios',
+  },
+  {
+    id: 'uber',
+    fecha: '2020-12-08',
+    nombre: 'Uber',
+    entidad: 'Uber',
+    sector: 'Transporte',
+    datos: 'Posible acceso a datos de otra persona en la aplicación',
+    riesgo: 'Sin evaluar',
+    guias: ['privacidad'],
+    texto:
+      'Una persona denunció ante la URCDP que al entrar en la aplicación de Uber vio información personal ajena. La resolución no confirma el acceso ni especifica qué datos se mostraron.',
+    fuentes: [
+      [
+        'URCDP · Resolución 60/020',
+        'https://www.gub.uy/unidad-reguladora-control-datos-personales/institucional/normativa/resolucion-n-60020',
+      ],
+    ],
+    pendiente: true,
+    medida: 'Registrar las bases de datos y ajustar los procedimientos internos',
   },
   {
     id: 'crea-2020',
@@ -2371,6 +2646,86 @@ export const casos = [
     busqueda: 'ransomware cifrado malware',
   },
   {
+    id: 'inversores-2017',
+    fecha: '2017-04-18',
+    nombre: 'Correo a inversores',
+    entidad: null,
+    sector: 'Servicios financieros',
+    datos: 'Direcciones de correo de inversores',
+    riesgo: 'Bajo',
+    guias: ['contacto'],
+    texto:
+      'Una entidad dejó visibles las direcciones de los destinatarios de un correo sobre una demora en el pago de intereses. Según la denuncia, la lista incluía a 498 inversores. La entidad reconoció el error. La URCDP constató que incumplió su deber de seguridad y reserva.',
+    fuentes: [
+      [
+        'URCDP · Informe 70/017 (PDF)',
+        'https://www.gub.uy/unidad-reguladora-control-datos-personales/sites/unidad-reguladora-control-datos-personales/files/documentos/publicaciones/Recopilaci%C3%B3n%20de%20Resoluciones%20dict%C3%A1menes%20e%20informes%202017.pdf#page=78',
+      ],
+      [
+        'URCDP · Resolución 84/017',
+        'https://www.gub.uy/unidad-reguladora-control-datos-personales/institucional/normativa/resolucion-n-84017',
+      ],
+    ],
+    busqueda: 'obligaciones negociables',
+    medida: 'Ajustar los procedimientos para proteger los datos de los destinatarios',
+  },
+  {
+    id: 'carrera-2017',
+    fecha: '2017-02-22',
+    nombre: 'Inscripciones a carreras',
+    entidad: null,
+    sector: 'Deporte',
+    datos: 'Nombres, datos de contacto y fechas de nacimiento',
+    riesgo: 'Medio',
+    guias: ['contacto', 'privacidad'],
+    texto:
+      'El sitio de una empresa de inscripciones deportivas permitía consultar datos de otros participantes, entre ellos domicilio, teléfono, correo, emergencia móvil y sociedad médica. Quien denunció la exposición reunió una base con esos datos. La URCDP le pidió que la borrara y sancionó a la empresa.',
+    fuentes: [
+      [
+        'URCDP · Resolución 38/017',
+        'https://www.gub.uy/unidad-reguladora-control-datos-personales/institucional/normativa/resolucion-n-38017',
+      ],
+    ],
+    busqueda: 'teléfono correo domicilio sexo emergencia móvil sociedad médica',
+    sancion: 'Apercibimiento',
+    medida: 'Registrar las bases de datos y publicar una política de privacidad',
+  },
+  {
+    id: 'promociones-2017',
+    fecha: '2017-02-22',
+    nombre: 'Correos promocionales',
+    entidad: null,
+    sector: 'Sin identificar',
+    datos: 'Direcciones de correo de los destinatarios',
+    riesgo: 'Bajo',
+    guias: ['contacto'],
+    texto:
+      'Una empresa reconoció que envió dos correos promocionales con las direcciones de todos los destinatarios a la vista. La URCDP determinó que el permiso para recibir promociones no autorizaba a compartir esas direcciones.',
+    fuentes: [
+      [
+        'URCDP · Resolución 40/017',
+        'https://www.gub.uy/unidad-reguladora-control-datos-personales/institucional/normativa/resolucion-n-40017',
+      ],
+    ],
+    sancion: 'Observación',
+    medida: 'Registrar las bases de datos',
+  },
+  {
+    id: 'cancilleria-2016',
+    fecha: '2016-11-13',
+    nombre: 'Cancillería',
+    entidad: 'Cancillería',
+    sector: 'Gobierno',
+    datos: 'Alteración del portal de Cancillería',
+    riesgo: 'Sin evaluar',
+    guias: ['servicio'],
+    texto:
+      'Según El País, en marzo de 2016 alguien reemplazó por unos instantes el contenido del sitio del Ministerio de Relaciones Exteriores por un mensaje político. La nota no menciona una exposición de datos personales.',
+    fuentes: [['El País', 'https://www.elpais.com.uy/que-pasa/el-estado-cayo-en-la-red']],
+    tipo: 'Incidente informático',
+    busqueda: 'Ministerio de Relaciones Exteriores',
+  },
+  {
     id: 'panama',
     fecha: '2016-04-07',
     nombre: 'Mossack Fonseca · Panama Papers',
@@ -2408,6 +2763,69 @@ export const casos = [
     ],
   },
   {
+    id: 'concurso-2014',
+    fecha: '2014-04-30',
+    nombre: 'Resultados de un concurso',
+    entidad: null,
+    sector: 'Sin identificar',
+    datos: 'Correos de postulantes no seleccionados',
+    riesgo: 'Bajo',
+    guias: ['contacto'],
+    texto:
+      'Al comunicar el resultado de un concurso, la organización dejó a la vista las direcciones de correo de quienes no habían quedado seleccionados. La entidad reconoció el error. La resolución no identifica a la organización ni indica cuántas direcciones quedaron expuestas.',
+    fuentes: [
+      [
+        'URCDP · Resolución 66/014',
+        'https://www.gub.uy/unidad-reguladora-control-datos-personales/institucional/normativa/resolucion-n-66014',
+      ],
+    ],
+    sancion: 'Observación',
+  },
+  {
+    id: 'carrera-deporte',
+    fecha: '2013-10-24',
+    nombre: 'Dirección Nacional de Deporte',
+    entidad: 'Dirección Nacional de Deporte',
+    sector: 'Deporte',
+    datos: 'Celulares, correos y sociedades médicas',
+    riesgo: 'Medio',
+    guias: ['contacto', 'privacidad'],
+    texto:
+      'El formulario de una carrera permitía consultar nombres, fechas de nacimiento, celulares, correos y prestadores de salud de otros participantes. La Dirección Nacional de Deporte informó que corrigió el formulario. La declaración de salud era obligatoria para inscribirse, pero no se mostraba en la consulta.',
+    fuentes: [
+      [
+        'URCDP · Informe 222/013 (PDF)',
+        'https://www.gub.uy/unidad-reguladora-control-datos-personales/sites/unidad-reguladora-control-datos-personales/files/documentos/publicaciones/Recopilaci%C3%B3n%20de%20resoluciones%2C%20dict%C3%A1menes%20e%20informes%20-%202014.pdf#page=69',
+      ],
+      [
+        'URCDP · Resolución 28/014',
+        'https://www.gub.uy/unidad-reguladora-control-datos-personales/institucional/normativa/resolucion-n-28014',
+      ],
+    ],
+    busqueda: 'DND inscripción carrera Ministerio de Turismo y Deporte nombres fechas de nacimiento mutualista',
+    medida: 'Adecuar las inscripciones en línea y registrar las bases de datos en 30 días',
+  },
+  {
+    id: 'fing-hdi',
+    fecha: '2013-06-07',
+    nombre: 'Udelar · Ingeniería',
+    entidad: 'Udelar',
+    sector: 'Educación',
+    datos: 'Nombres, cédulas y resultados de la prueba de ingreso',
+    riesgo: 'Alto',
+    guias: ['identidad', 'privacidad'],
+    texto:
+      'La Facultad de Ingeniería publicó en su web los resultados y puntajes de la Herramienta Diagnóstica al Ingreso junto al nombre y la cédula de cada estudiante. La URCDP consideró excesivo que cualquiera pudiera consultarlos y recomendó limitar el acceso a los interesados.',
+    fuentes: [
+      [
+        'URCDP · Informe 124/013 (PDF)',
+        'https://www.gub.uy/unidad-reguladora-control-datos-personales/sites/unidad-reguladora-control-datos-personales/files/documentos/publicaciones/Recopilaci%C3%B3n%20de%20resoluciones%2C%20dict%C3%A1menes%20e%20informes%20-%202013.pdf#page=108',
+      ],
+    ],
+    busqueda:
+      'Universidad de la República FING HDI puntajes estudiantes Herramienta Diagnóstica al Ingreso',
+  },
+  {
     id: 'mtss-2012',
     fecha: '2012-07-23',
     nombre: 'MTSS',
@@ -2441,6 +2859,52 @@ export const casos = [
     fuentes: [['La República', 'https://www.lr21.com.uy/politica/481730-mtss-hackeado']],
     tipo: 'Incidente informático',
     busqueda: 'Ministerio de Trabajo hackeo web',
+  },
+  {
+    id: 'ute-facturas',
+    fecha: '2011-07-13',
+    nombre: 'UTE · Facturas',
+    entidad: 'UTE',
+    sector: 'Servicios públicos',
+    datos: 'Nombres, direcciones, consumos e importes de facturas',
+    riesgo: 'Alto',
+    guias: ['contacto', 'privacidad'],
+    texto:
+      'El sitio de UTE permitía consultar facturas ajenas con el nombre del titular, la dirección del suministro, los consumos y los importes. UTE deshabilitó esa forma de consulta el 4 de mayo de 2011. La URCDP verificó el cambio y archivó la denuncia sin sanción.',
+    fuentes: [
+      [
+        'URCDP · Informe 6255/011 (PDF)',
+        'https://www.gub.uy/unidad-reguladora-control-datos-personales/sites/unidad-reguladora-control-datos-personales/files/documentos/publicaciones/Recopilaci%C3%B3n%20de%20resoluciones%2C%20dict%C3%A1menes%20e%20informes%20-%202011.pdf#page=170',
+      ],
+      [
+        'URCDP · Resolución 1322/011 (PDF)',
+        'https://www.gub.uy/unidad-reguladora-control-datos-personales/sites/unidad-reguladora-control-datos-personales/files/documentos/publicaciones/Recopilaci%C3%B3n%20de%20resoluciones%2C%20dict%C3%A1menes%20e%20informes%20-%202011.pdf#page=34',
+      ],
+    ],
+    busqueda: 'electricidad domicilio',
+  },
+  {
+    id: 'ose-facturas',
+    fecha: '2011-06-03',
+    nombre: 'OSE · Facturas',
+    entidad: 'OSE',
+    sector: 'Servicios públicos',
+    datos: 'Nombres, domicilios, consumos y deudas',
+    riesgo: 'Alto',
+    guias: ['contacto', 'privacidad'],
+    texto:
+      'A pedido de OSE, la URCDP revisó el servicio de consulta de facturas. Advirtió que terceros podían ver el nombre del titular, su domicilio, la tarifa, el consumo, el importe y las deudas. El dictamen no indica si alguien llegó a consultar facturas ajenas.',
+    fuentes: [
+      [
+        'URCDP · Informe 5934/011 (PDF)',
+        'https://www.gub.uy/unidad-reguladora-control-datos-personales/sites/unidad-reguladora-control-datos-personales/files/documentos/publicaciones/Recopilaci%C3%B3n%20de%20resoluciones%2C%20dict%C3%A1menes%20e%20informes%20-%202011.pdf#page=149',
+      ],
+      [
+        'URCDP · Dictamen 13/011 (PDF)',
+        'https://www.gub.uy/unidad-reguladora-control-datos-personales/sites/unidad-reguladora-control-datos-personales/files/documentos/publicaciones/Recopilaci%C3%B3n%20de%20resoluciones%2C%20dict%C3%A1menes%20e%20informes%20-%202011.pdf#page=73',
+      ],
+    ],
+    busqueda: 'Obras Sanitarias del Estado agua tarifas importes',
   },
   {
     id: 'interior',
